@@ -5,15 +5,16 @@ const THEME = { name: "Change Green", headFontFace: "Cambria", bodyFontFace: "Ca
 const pres = new pptxgen(); pres.layout = "LAYOUT_WIDE"; pres.theme = { headFontFace: THEME.headFontFace, bodyFontFace: THEME.bodyFontFace };
 pres.title = "Leading Change at Anthropic"; pres.author = "Varsine Hovhannisyan & Milena Asatryan";
 const C = pres.SchemeColor;
+let PAGE = 0; const _add = pres.addSlide.bind(pres);
+pres.addSlide = (o) => { const sl = _add(o); PAGE++; sl.addText(String(PAGE), { x: 12.2, y: 7.0, w: 0.6, h: 0.3, fontSize: 10, color: "8B949E", align: "right", isTextBox: true, margin: 0 }); return sl; };
 const TINT = { green:"EAF7EE", red:"FCEDEC", blue:"EAF0FC", yellow:"FDF6E3", gray:"F4F6F8", purple:"F1ECFD" };
 const EDGE = { green:"9BD8B0", red:"F2B8B3", blue:"B5C8F2", yellow:"EED39A", gray:"D9DEE3", purple:"CDBDF6" };
 pres.defineSlideMaster({ title: "DARK", background: { color: "111418" },
   objects: [ { text: { text: "Applied Management · Topic 6", options: { x: 0.6, y: 7.0, w: 6, h: 0.3, fontSize: 10, color: "8B949E" } } } ],
-  slideNumber: { x: 12.3, y: 7.0, w: 0.6, h: 0.3, fontSize: 10, color: "8B949E" },
-  placeholders: [] });
+  });
 pres.defineSlideMaster({ title: "LIGHT", background: { color: "FFFFFF" },
   objects: [ { text: { text: "Applied Management · Topic 6 · Anthropic case", options: { x: 0.6, y: 7.0, w: 7, h: 0.3, fontSize: 10, color: "8B949E" } } } ],
-  slideNumber: { x: 12.3, y: 7.0, w: 0.6, h: 0.3, fontSize: 10, color: "8B949E" } });
+  });
 
 function head(s, kicker, title, sub) {
   s.addText(kicker.toUpperCase(), { x: 0.6, y: 0.35, w: 12, h: 0.3, fontSize: 11, bold: true, color: C.accent1, charSpacing: 2, isTextBox: true, margin: 0 });
@@ -21,12 +22,13 @@ function head(s, kicker, title, sub) {
   if (sub) s.addText(sub, { x: 0.6, y: 1.42, w: 12.1, h: 0.55, fontSize: 15, color: "4B5563", isTextBox: true, margin: 0 });
 }
 function card(s, x, y, w, h, tone, title, body, opts = {}) {
-  s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x, y, w, h, rectRadius: 0.08, fill: { color: TINT[tone] }, line: { color: EDGE[tone], width: 1 } });
   const runs = [];
-  if (title) runs.push({ text: title, options: { bold: true, fontSize: opts.tsize || 16, color: C.text1, breakLine: true } });
-  if (Array.isArray(body)) body.forEach((b, i) => runs.push({ text: b, options: { bullet: true, fontSize: opts.size || 14, color: "1F2937", breakLine: i < body.length - 1, paraSpaceBefore: 3 } }));
+  if (title) runs.push({ text: title, options: { bold: true, fontSize: opts.tsize || 16, color: "1F2328", breakLine: !!body } });
+  if (Array.isArray(body)) body.forEach((b, i) => runs.push({ text: b, options: { bullet: true, fontSize: opts.size || 14, color: "1F2937", breakLine: i < body.length - 1 } }));
   else if (body) runs.push({ text: body, options: { fontSize: opts.size || 14, color: "1F2937" } });
-  s.addText(runs, { x: x + 0.15, y: y + 0.1, w: w - 0.3, h: h - 0.2, valign: "top", isTextBox: true, margin: 2, paraSpaceAfter: 4 });
+  if (!runs.length) runs.push({ text: " ", options: { fontSize: 8 } });
+  s.addText(runs, { shape: pres.shapes.ROUNDED_RECTANGLE, rectRadius: 0.08, x, y, w, h, fill: { color: TINT[tone] }, line: { color: EDGE[tone], width: 1 },
+    valign: "top", margin: [8, 12, 8, 12], paraSpaceAfter: 4 });
 }
 function source(s, t) { s.addText(t, { x: 0.6, y: 6.62, w: 12, h: 0.3, fontSize: 10, italic: true, color: "6B7280", isTextBox: true, margin: 0 }); }
 function divider(sec, part, title, sub) {
@@ -51,8 +53,7 @@ let s = pres.addSlide({ masterName: "DARK", sectionTitle: "Opening" });
 s.addText("APPLIED MANAGEMENT COURSE · TOPIC 6", { x: 0.9, y: 1.6, w: 11, h: 0.4, fontSize: 14, bold: true, color: "22C55E", charSpacing: 3, isTextBox: true, margin: 0 });
 s.addText("Leading Change at Anthropic", { x: 0.9, y: 2.1, w: 11.5, h: 0.9, fontSize: 44, bold: true, fontFace: "Cambria", color: "FFFFFF", isTextBox: true, margin: 0 });
 s.addText("The hidden rule in Claude Fable 5, and how to manage resistance", { x: 0.9, y: 3.0, w: 11.5, h: 0.6, fontSize: 22, color: "D1D5DB", isTextBox: true, margin: 0 });
-s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: 0.9, y: 3.95, w: 7.6, h: 0.6, rectRadius: 0.08, fill: { color: "16261C" }, line: { color: "22C55E", width: 1 } });
-s.addText("Managing Organizational Change and Resistance", { x: 1.1, y: 3.95, w: 7.3, h: 0.6, fontSize: 15, color: "BBF7D0", valign: "middle", isTextBox: true, margin: 0 });
+s.addText("Managing Organizational Change and Resistance", { shape: pres.shapes.ROUNDED_RECTANGLE, rectRadius: 0.08, x: 0.9, y: 3.95, w: 7.6, h: 0.6, fill: { color: "16261C" }, line: { color: "22C55E", width: 1 }, fontSize: 15, color: "BBF7D0", valign: "middle", margin: [0, 14, 0, 14] });
 s.addText([{ text: "Presented by: ", options: { bold: true, color: "22C55E" } }, { text: "Varsine Hovhannisyan & Milena Asatryan", options: { color: "FFFFFF" } }], { x: 0.9, y: 4.9, w: 11, h: 0.45, fontSize: 16, isTextBox: true, margin: 0 });
 s.addNotes("Hello. Our topic is change management. We chose one real organization, Anthropic, and one real change: a hidden rule in its new AI model, Claude Fable 5.");
 
@@ -62,11 +63,9 @@ head(s, "Agenda", "Three Tasks, Three Parts", "The assignment has three tasks. O
 [["1", "green", "Why change management matters today", "Why managing change is important now, using Anthropic's situation."],
  ["2", "blue", "Every model: benefits and limits", "All models from class. For each: when it is useful and where it falls short."],
  ["3", "yellow", "Our choice of two models", "Which two models we choose, which one we use first, and what we do with it."]]
-.forEach(([n, t, h, b], i) => { const x = 0.6 + i * 4.1; card(s, x, 2.3, 3.9, 2.6, t, "", ""); 
-  s.addShape(pres.shapes.OVAL, { x: x + 0.25, y: 2.55, w: 0.6, h: 0.6, fill: { color: "16A34A" }, line: { color: "16A34A" } });
-  s.addText(n, { x: x + 0.25, y: 2.55, w: 0.6, h: 0.6, fontSize: 20, bold: true, color: "FFFFFF", align: "center", valign: "middle", isTextBox: true, margin: 0 });
-  s.addText(h, { x: x + 0.25, y: 3.3, w: 3.4, h: 0.7, fontSize: 17, bold: true, color: C.text1, valign: "top", isTextBox: true, margin: 0 });
-  s.addText(b, { x: x + 0.25, y: 4.0, w: 3.4, h: 0.85, fontSize: 14, color: "374151", valign: "top", isTextBox: true, margin: 0 }); });
+.forEach(([n, t, h, b], i) => { const x = 0.6 + i * 4.1;
+  s.addText([{ text: n, options: { fontSize: 30, bold: true, color: "16A34A", breakLine: true } }, { text: h, options: { fontSize: 17, bold: true, color: "1F2328", breakLine: true } }, { text: b, options: { fontSize: 14, color: "374151" } }],
+    { shape: pres.shapes.ROUNDED_RECTANGLE, rectRadius: 0.08, x, y: 2.3, w: 3.9, h: 2.6, fill: { color: TINT[t] }, line: { color: EDGE[t], width: 1 }, valign: "top", margin: [10, 14, 10, 14], paraSpaceAfter: 6 }); });
 card(s, 0.6, 5.2, 12.1, 0.9, "gray", "", "Our organization: Anthropic, an AI company. Our change: a hidden restriction in its new model, Claude Fable 5 (June 2026).", { size: 15 });
 s.addNotes("The assignment has three tasks. Part one: why change management matters. Part two: all models from class, with benefits and limits. Part three: our choice of two models.");
 
@@ -89,9 +88,8 @@ divider("Part 1 - Why it matters", "PART 1", "Why Change Management Matters Toda
 // 5 Why it matters
 s = pres.addSlide({ masterName: "LIGHT", sectionTitle: "Part 1 - Why it matters" });
 head(s, "Why it matters", "Good Change Management Pays Off", "Today, companies change fast, and customers react fast. How you manage a change decides if people accept it.");
-s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: 0.6, y: 2.2, w: 4.2, h: 3.0, rectRadius: 0.08, fill: { color: "111418" }, line: { color: "111418" } });
-s.addText("7×", { x: 0.8, y: 2.35, w: 3.8, h: 1.3, fontSize: 72, bold: true, fontFace: "Cambria", color: "22C55E", isTextBox: true, margin: 0 });
-s.addText("more likely to reach goals with excellent change management (88%) than with poor change management (13%).", { x: 0.8, y: 3.65, w: 3.8, h: 1.4, fontSize: 14, color: "E5E7EB", valign: "top", isTextBox: true, margin: 0 });
+s.addText([{ text: "7×", options: { fontSize: 72, bold: true, fontFace: "Cambria", color: "22C55E", breakLine: true } }, { text: "more likely to reach goals with excellent change management (88%) than with poor change management (13%).", options: { fontSize: 14, color: "E5E7EB" } }],
+  { shape: pres.shapes.ROUNDED_RECTANGLE, rectRadius: 0.08, x: 0.6, y: 2.2, w: 4.2, h: 3.0, fill: { color: "111418" }, line: { color: "111418" }, valign: "top", margin: [8, 14, 8, 14] });
 card(s, 5.0, 2.2, 7.7, 1.4, "yellow", "A common myth", "\"70% of changes fail\" is a famous number, but it comes from a 1990 estimate about one method. The 7× result is better supported (Prosci, 2,600+ practitioners).", { size: 14 });
 card(s, 5.0, 3.8, 7.7, 1.4, "red", "What was at stake for Anthropic", ["Its reputation as the safety-focused, more ethical AI company", "The trust of researchers who pay to use Claude"], { size: 14 });
 card(s, 0.6, 5.4, 12.1, 1.0, "green", "Main lesson", "When the people affected by a change are your own customers, a hidden change hurts trust. Trust is hard to win back.", { size: 14 });
@@ -152,8 +150,9 @@ model(SEC, "Change kaleidoscope (Balogun & Hope Hailey)", "Look at the Situation
 s = pres.addSlide({ masterName: "LIGHT", sectionTitle: SEC });
 head(s, "Change equation", "D + V + S + B  >  R", "A change wins only when these four together are much stronger than resistance.");
 [["D", "Dissatisfaction", "with today"], ["V", "Vision", "of a better future"], ["S", "Steps", "first effective steps"], ["B", "Belief", "in a good outcome"], ["R", "Resistance", "what people feel against"]]
-.forEach(([l, t, b], i) => { const x = 0.6 + i * 2.45; s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x, y: 2.15, w: 2.3, h: 1.45, rectRadius: 0.08, fill: { color: i === 4 ? "FCEDEC" : "EAF7EE" }, line: { color: i === 4 ? "F2B8B3" : "9BD8B0", width: 1 } });
-  s.addText([{ text: l, options: { fontSize: 28, bold: true, color: i === 4 ? "DC2626" : "16A34A", breakLine: true } }, { text: t, options: { fontSize: 14, bold: true, color: "1F2937", breakLine: true } }, { text: b, options: { fontSize: 12, color: "4B5563" } }], { x, y: 2.15, w: 2.3, h: 1.45, align: "center", valign: "middle", isTextBox: true, margin: 2 }); });
+.forEach(([l, t, b], i) => { const x = 0.6 + i * 2.45;
+  s.addText([{ text: l, options: { fontSize: 28, bold: true, color: i === 4 ? "DC2626" : "16A34A", breakLine: true } }, { text: t, options: { fontSize: 14, bold: true, color: "1F2937", breakLine: true } }, { text: b, options: { fontSize: 12, color: "4B5563" } }],
+    { shape: pres.shapes.ROUNDED_RECTANGLE, rectRadius: 0.08, x, y: 2.15, w: 2.3, h: 1.45, fill: { color: i === 4 ? "FCEDEC" : "EAF7EE" }, line: { color: i === 4 ? "F2B8B3" : "9BD8B0", width: 1 }, align: "center", valign: "middle", margin: 2 }); });
 card(s, 0.6, 3.8, 5.95, 1.05, "green", "✅  Useful when", "You want a fast check before a launch.", { size: 14 });
 card(s, 6.75, 3.8, 5.95, 1.05, "red", "⚠️  Weak point", "It uses rough feelings, not hard data.", { size: 14 });
 card(s, 0.6, 5.0, 12.1, 1.45, "blue", "🔎  At Anthropic", ["Users had no D (they were happy before), no V and no S. So R was much bigger.", "The apology and the visible rule added V and S, but B (trust) is still growing back."], { size: 15 });
@@ -163,8 +162,7 @@ s.addNotes("The change equation says dissatisfaction plus vision plus first step
 s = pres.addSlide({ masterName: "LIGHT", sectionTitle: SEC });
 head(s, "Force-field analysis", "Forces For and Against the Change", "List the forces on both sides. Then make the forces against weaker.");
 card(s, 0.6, 2.15, 4.6, 2.3, "green", "Forces FOR the rule", ["Stop rivals from using Claude to train their AI", "Fits Anthropic's focus on safety"], { size: 14 });
-s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x: 5.4, y: 2.75, w: 2.5, h: 1.1, rectRadius: 0.08, fill: { color: "111418" }, line: { color: "111418" } });
-s.addText("The hidden rule in Fable 5", { x: 5.4, y: 2.75, w: 2.5, h: 1.1, fontSize: 14, bold: true, color: "FFFFFF", align: "center", valign: "middle", isTextBox: true, margin: 4 });
+s.addText("The hidden rule in Fable 5", { shape: pres.shapes.ROUNDED_RECTANGLE, rectRadius: 0.08, x: 5.4, y: 2.75, w: 2.5, h: 1.1, fill: { color: "111418" }, line: { color: "111418" }, fontSize: 14, bold: true, color: "FFFFFF", align: "center", valign: "middle", margin: 4 });
 card(s, 8.1, 2.15, 4.6, 2.3, "red", "Forces AGAINST", ["Researchers' anger and lost trust", "The rule was hidden", "Conflict with the \"ethical lab\" image"], { size: 14 });
 card(s, 0.6, 4.6, 5.95, 1.0, "green", "✅  Useful when", "You want to see which side is stronger.", { size: 14 });
 card(s, 6.75, 4.6, 5.95, 1.0, "red", "⚠️  Weak point", "The strength of each force is a guess.", { size: 14 });
@@ -200,11 +198,9 @@ s = pres.addSlide({ masterName: "LIGHT", sectionTitle: "Part 3 - Our choice" });
 head(s, "Our pick", "First Diagnose, Then Act", "We choose two models: one to find the problem, one to plan the action.");
 [["1st", "red", "Maurer's 3 levels", "Why first: it names the real problem. At Anthropic it is Level 3, lost trust. We must know this before we plan anything.", "What we do: ask the affected researchers what they feel: \"I don't get it\", \"I don't like it\" or \"I don't trust you\"."],
  ["2nd", "green", "Kotter's 8 steps", "Why second: once we know the problem, Kotter gives a full plan in the right order.", "What we do: follow the steps for the next change, starting with communication BEFORE launch."]]
-.forEach(([n, t, h, a, b], i) => { const x = 0.6 + i * 6.15; card(s, x, 2.2, 5.95, 3.55, t, "", "");
-  s.addShape(pres.shapes.OVAL, { x: x + 0.25, y: 2.4, w: 0.75, h: 0.75, fill: { color: t === "red" ? "DC2626" : "16A34A" }, line: { color: "FFFFFF" } });
-  s.addText(n, { x: x + 0.25, y: 2.4, w: 0.75, h: 0.75, fontSize: 15, bold: true, color: "FFFFFF", align: "center", valign: "middle", isTextBox: true, margin: 0 });
-  s.addText(h, { x: x + 1.15, y: 2.45, w: 4.6, h: 0.65, fontSize: 20, bold: true, fontFace: "Cambria", color: C.text1, valign: "middle", isTextBox: true, margin: 0 });
-  s.addText([{ text: a, options: { breakLine: true } }, { text: " ", options: { breakLine: true, fontSize: 6 } }, { text: b }], { x: x + 0.25, y: 3.3, w: 5.45, h: 2.35, fontSize: 15, color: "1F2937", valign: "top", isTextBox: true, margin: 0 }); });
+.forEach(([n, t, h, a, b], i) => { const x = 0.6 + i * 6.15;
+  s.addText([{ text: n + "   ", options: { fontSize: 18, bold: true, color: t === "red" ? "DC2626" : "16A34A" } }, { text: h, options: { fontSize: 20, bold: true, fontFace: "Cambria", color: "1F2328", breakLine: true } }, { text: a, options: { fontSize: 15, color: "1F2937", breakLine: true } }, { text: b, options: { fontSize: 15, color: "1F2937" } }],
+    { shape: pres.shapes.ROUNDED_RECTANGLE, rectRadius: 0.08, x, y: 2.2, w: 5.95, h: 3.55, fill: { color: TINT[t] }, line: { color: EDGE[t], width: 1 }, valign: "top", margin: [12, 16, 12, 16], paraSpaceAfter: 10 }); });
 card(s, 0.6, 5.9, 12.1, 0.6, "gray", "", "Why not Kotter first? A good plan for the wrong problem only repeats the mistake faster.", { size: 14 });
 s.addNotes("If we could use only two models, we choose Maurer first and Kotter second. Maurer helps us find the real problem: at Anthropic it is lost trust, level three. Then Kotter gives a full plan in the right order. We would not start with Kotter, because a good plan for the wrong problem repeats the mistake.");
 s = pres.addSlide({ masterName: "LIGHT", sectionTitle: "Part 3 - Our choice" });
@@ -224,8 +220,9 @@ s.addText("Even an AI company faces the oldest problem in management", { x: 0.9,
 [["What went wrong", "The change reached users before any explanation. Trust dropped (Maurer Level 3)."],
  ["What went right", "Anthropic apologized fast, explained, and made the rule visible."],
  ["What to remember", "Excellent change management makes success about 7 times more likely."]]
-.forEach(([h, b], i) => { const x = 0.9 + i * 3.95; s.addShape(pres.shapes.ROUNDED_RECTANGLE, { x, y: 3.0, w: 3.75, h: 2.6, rectRadius: 0.08, fill: { color: "1A2128" }, line: { color: i === 0 ? "DC2626" : "22C55E", width: 1 } });
-  s.addText([{ text: h, options: { bold: true, fontSize: 17, color: i === 0 ? "FCA5A5" : "86EFAC", breakLine: true } }, { text: b, options: { fontSize: 15, color: "E5E7EB" } }], { x: x + 0.2, y: 3.15, w: 3.35, h: 2.3, valign: "top", isTextBox: true, margin: 0, paraSpaceAfter: 6 }); });
+.forEach(([h, b], i) => { const x = 0.9 + i * 3.95;
+  s.addText([{ text: h, options: { bold: true, fontSize: 17, color: i === 0 ? "FCA5A5" : "86EFAC", breakLine: true } }, { text: b, options: { fontSize: 15, color: "E5E7EB" } }],
+    { shape: pres.shapes.ROUNDED_RECTANGLE, rectRadius: 0.08, x, y: 3.0, w: 3.75, h: 2.6, fill: { color: "1A2128" }, line: { color: i === 0 ? "DC2626" : "22C55E", width: 1 }, valign: "top", margin: [12, 14, 12, 14], paraSpaceAfter: 6 }); });
 s.addNotes("To conclude: the change reached users before any explanation, so trust dropped. Anthropic then reacted well: it apologized, explained, and made the rule visible. Remember: excellent change management makes success about seven times more likely. Thank you.");
 
 // Appendix contrast
