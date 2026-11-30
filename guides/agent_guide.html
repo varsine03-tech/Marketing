@@ -1,0 +1,171 @@
+<!doctype html><html lang="hy"><head><meta charset="utf-8"><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Armenian:wght@400;600;800&display=block" rel="stylesheet"><style>
+@page{size:A4;margin:16mm 15mm 18mm}
+*{box-sizing:border-box}
+body{font-family:"Noto Sans Armenian",sans-serif;color:#1d1b26;font-size:11.2pt;line-height:1.55;margin:0}
+h1{font-size:28pt;line-height:1.15;margin:0 0 8pt;color:#2b1d63}
+h2{font-size:16pt;color:#2b1d63;margin:0 0 6pt;padding-top:4pt}
+h3{font-size:12pt;margin:10pt 0 4pt;color:#4a2fb5}
+p{margin:0 0 6pt}
+ul,ol{margin:0 0 8pt;padding-left:18pt}li{margin:2pt 0}
+.cover{height:255mm;display:flex;flex-direction:column;justify-content:center;background:linear-gradient(160deg,#f3efff,#fff 60%);border-radius:14pt;padding:30pt}
+.cover .k{font-weight:800;letter-spacing:.2em;color:#7b5cff;font-size:10pt;margin-bottom:10pt}
+.cover .sub{font-size:13pt;color:#4b4760;max-width:140mm}
+.cover .by{margin-top:30pt;font-weight:600}
+.step{page-break-before:always}
+.num{display:inline-block;background:#7b5cff;color:#fff;border-radius:8pt;padding:1pt 9pt;font-weight:800;margin-right:6pt}
+.box{border:1.2pt solid #d9d0ff;background:#faf8ff;border-radius:10pt;padding:8pt 11pt;margin:8pt 0}
+.tip{border-color:#bfe8cf;background:#f3fbf6}
+.warn{border-color:#ffd2c2;background:#fff7f3}
+.box b.t{display:block;margin-bottom:3pt}
+table{width:100%;border-collapse:collapse;margin:6pt 0 10pt;font-size:10pt}
+th,td{border:1pt solid #e2dcf7;padding:5pt 6pt;text-align:left;vertical-align:top}
+th{background:#efeaff}
+code,.pr{font-family:"Noto Sans Armenian",monospace;background:#f1eef9;border-radius:6pt;padding:8pt 10pt;display:block;white-space:pre-wrap;font-size:10pt;margin:6pt 0}
+.check li{list-style:none;margin-left:-14pt}.check li:before{content:"☐ ";color:#7b5cff;font-weight:800}
+.flow{display:flex;flex-wrap:wrap;gap:4pt;align-items:center;margin:8pt 0}
+.flow span{background:#efeaff;border-radius:8pt;padding:4pt 8pt;font-weight:600;font-size:9.5pt}.flow i{color:#7b5cff;font-style:normal;font-weight:800}
+
+.cp{border:1.6pt dashed #7b5cff;border-radius:10pt;margin:8pt 0 10pt;page-break-inside:avoid;background:#fbfaff}
+.cp .h{background:#7b5cff;color:#fff;font-weight:800;font-size:9.5pt;padding:4pt 10pt;border-radius:8pt 8pt 0 0}
+.cp .b{padding:8pt 11pt;white-space:pre-wrap;font-size:10pt;line-height:1.5}
+.you{border-left:4pt solid #ffb020;background:#fffaf0;border-radius:6pt;padding:6pt 10pt;margin:8pt 0}
+.you b.t{display:block;margin-bottom:2pt;color:#a86a00}
+.sec{font-size:9.5pt;color:#6b6780}
+h2,h3{break-after:avoid;page-break-after:avoid}
+</style></head><body><section class="cover">
+<div class="k">ՈՒՂԵՑՈՒՅՑ · ԶՐՈՅԻՑ · ԱՌԱՆՑ ԾՐԱԳՐԱՎՈՐՄԱՆ</div>
+<h1>Ինչպես սարքեցինք մարքեթինգային AI ագենտը Claude Code-ով</h1>
+<p class="sub">Քայլ առ քայլ՝ ինչպես ենք սարքել Վարսինեի ագենտը, որը պատրաստում է գրառումներ, ուղարկում է Telegram-ով հաստատման, հրապարակում է Instagram, Facebook, Threads, LinkedIn և TikTok-ում, ու մեկնաբանության բառ-կանչին պատասխանում է Direct-ով։ Ամեն քայլում կա պատրաստի տեքստ, որը պարզապես պատճենում ես Claude Code-ում։</p>
+<div class="flow"><span>Գաղափար</span><i>→</i><span>Ագենտը գրում է</span><i>→</i><span>Telegram ✅</span><i>→</i><span>5 հարթակ</span><i>→</i><span>Բառ-կանչ → Direct</span></div>
+<p class="by">Վարսինե Հովհաննիսյան · @varsinne_</p></section><section class="step"><h2><span class="num">0</span>Ինչպես օգտագործել այս ուղեցույցը</h2>
+<p>Ուղեցույցում 2 տեսակի տուփ կա.</p>
+<div class="cp"><div class="h">📋 COPY արա ամբողջը → դիր Claude Code-ում → Enter</div><div class="b">Սա այն տեքստն է, որը պատճենում ես (Ctrl+C / Cmd+C) և տեղադրում Claude Code-ի չաթում (Ctrl+V / Cmd+V), հետո սեղմում Enter։ [Քառակուսի փակագծերի] մեջ գրվածը փոխարինիր քո տվյալներով։</div></div>
+<div class="you"><b class="t">👆 Ինչ ես անում ինքդ</b><ol style="margin:0"><li>Այս տուփում այն քայլերն են, որոնք Claude-ը քո փոխարեն անել չի կարող. հաշիվ բացել, կոճակ սեղմել, բանալի պատճենել։</li></ol></div>
+<div class="box warn"><b class="t">Ամենակարևոր կանոնը</b>Գաղտնի բանալիները (token, key, secret, գաղտնաբառ) <b>երբեք չես գրում Claude Code-ի չաթում</b>։ Դրանք դնում ես միայն GitHub-ի Secrets-ում (քայլ 4)։ Claude-ը ինքը կասի՝ որ բանալին, ինչ անունով և որտեղ դնել։</div>
+<h3>Ինչ ենք կառուցելու</h3>
+<table><tr><th>Մաս</th><th>Ինչ է անում</th></tr>
+<tr><td><b>Claude Code</b></td><td>Քո «ծրագրավորողը». գրում է ամբողջ կոդը քո հայերեն հրահանգներով</td></tr>
+<tr><td><b>GitHub</b></td><td>Պահում է կոդը, իսկ GitHub Actions-ը գործարկում է ագենտը ժամանակացույցով (համակարգիչդ միացված պահել պետք չէ)</td></tr>
+<tr><td><b>Supabase</b></td><td>Տվյալների բազա (սևագրեր, կարգավորումներ) և Telegram բոտի «ականջը» (Edge Function)</td></tr>
+<tr><td><b>Claude API</b></td><td>Ագենտի «ուղեղը». գրում է տեքստերը, սարքում դիզայնը</td></tr>
+<tr><td><b>Telegram բոտ</b></td><td>Քո կառավարման վահանակը. սևագրեր, ✅ Հրապարակել, ✏️ Փոխել</td></tr>
+<tr><td><b>Meta, LinkedIn, TikTok հավելվածներ</b></td><td>Թույլտվություն, որ ագենտը հրապարակի քո անունից</td></tr></table>
+<p class="sec">Ծախսերի մասին. Claude Code-ի համար պետք է Claude-ի վճարովի բաժանորդագրություն, Claude API-ի համար՝ փոքր լիցքավորում (մեր դեպքում ամսական մի քանի դոլար)։ GitHub, Supabase, Telegram, Cloudflare, Meta/LinkedIn/TikTok հավելվածները սկսելու համար անվճար են։ Գները փոխվում են, ստուգիր կայքերում։</p>
+</section><section class="step"><h2><span class="num">1</span>Բացում ենք հաշիվները (մեկ անգամ)</h2>
+<div class="you"><b class="t">👆 Բացիր այս հաշիվները (ամենուր կարող ես մուտք գործել Google-ով)</b><ol style="margin:0"><li><b>Claude</b>՝ claude.ai → Pro կամ Max բաժանորդագրություն (Claude Code-ի համար)։</li><li><b>GitHub</b>՝ github.com → Sign up։</li><li><b>Supabase</b>՝ supabase.com → Start your project։</li><li><b>Anthropic Console</b>՝ console.anthropic.com (API բանալու համար)։</li><li><b>Telegram</b>՝ հեռախոսում արդեն ունես։</li><li><b>Facebook Էջ</b> (ոչ թե անձնական պրոֆիլ) և <b>Instagram Professional</b> հաշիվ։</li><li><b>Meta for Developers</b>՝ developers.facebook.com → Get started (մուտք Facebook-ով)։</li><li>LinkedIn-ի և TikTok-ի համար՝ <b>Cloudflare</b> (cloudflare.com, անվճար) և ցանկալի է սեփական դոմեն (օր.՝ քոանունը.com)։</li></ol></div>
+<div class="box tip"><b class="t">Խորհուրդ</b>Բոլոր գաղտնաբառերը պահիր գաղտնաբառերի կառավարիչում (օր.՝ Google Password Manager), ոչ թե նոթատետրում կամ չաթում։</div>
+</section><section class="step"><h2><span class="num">2</span>Բացում ենք Claude Code-ը և նախագիծը</h2>
+<div class="you"><b class="t">👆 Նախագծի տեղը GitHub-ում</b><ol style="margin:0"><li>github.com → վերևի աջ անկյունում <b>+</b> → <b>New repository</b>։</li><li>Repository name՝ օր. <code style='display:inline;padding:1pt 4pt'>my-marketing-agent</code> → ընտրիր <b>Private</b> → նշիր <b>Add a README file</b> → <b>Create repository</b>։</li></ol></div>
+<div class="you"><b class="t">👆 Claude Code-ը</b><ol style="margin:0"><li>Մտիր <b>claude.ai/code</b> (կամ Claude-ի համակարգչային հավելվածում՝ Code բաժինը)։</li><li>Առաջին անգամ կխնդրի միացնել GitHub-ը → <b>Connect GitHub</b> → թույլատրիր Claude-ի GitHub հավելվածը քո նոր repo-ի համար։</li><li>Ընտրիր repo-ն (<b>my-marketing-agent</b>) → բացվում է չաթը։ Այստեղ ենք տեղադրելու բոլոր 📋 տեքստերը։</li></ol></div>
+<div class="box"><b class="t">Ինչպես է աշխատում</b>Դու գրում ես, թե ինչ ես ուզում, Claude-ը ցույց է տալիս պլանը, դու հաստատում ես («այո»), նա գրում է կոդը և պահում GitHub-ում։ Եթե ինչ-որ բան պարզ չէ, հարցրու հենց նրան՝ «բացատրիր ավելի պարզ»։</div>
+</section><section class="step"><h2><span class="num">3</span>Առաջին հրահանգը. ագենտի նպատակը և կանոնները</h2>
+<p>Սա ամենակարևոր տեքստն է։ Նրանով Claude-ը հասկանում է, թե ինչ ենք սարքում և ինչ կանոններով։ Նա կգրի <b>CLAUDE.md</b> ֆայլ, որը կարդում է ամեն նոր չաթի սկզբում, այսինքն միշտ կհիշի։</p>
+<div class="cp"><div class="h">📋 COPY արա ամբողջը → դիր Claude Code-ում → Enter</div><div class="b">Ուզում եմ սարքել իմ անձնական մարքեթինգային AI ագենտը։ Ես ծրագրավորող չեմ, բացատրիր ամեն ինչ պարզ հայերենով, քայլ առ քայլ։
+
+ԻՄ ՄԱՍԻՆ. [անուն], [ինչով ես զբաղվում], Instagram՝ [@username]։ Լսարանս՝ [ովքեր են]։ Ոճս՝ [օր.՝ պարզ, ընկերական, առանց բարդ բառերի]։
+
+ԱԳԵՆՏԻ ՆՊԱՏԱԿԸ.
+1. Իմ թեմայից, հղումից, նկարից կամ վիդեոյից պատրաստել գրառման սևագիր (տեքստ + կարուսելի նկարներ կամ Reels) Instagram, Facebook, Threads, LinkedIn և TikTok-ի համար՝ ամեն հարթակի ձևաչափով։
+2. Սևագիրը ուղարկել ինձ Telegram բոտով՝ ✅ Հրապարակել / ✏️ Փոխել / ❌ կոճակներով, և հրապարակել ՄԻԱՅՆ իմ ✅-ից հետո։
+3. Երբ մեկը գրառման տակ գրում է բառ-կանչը (օր.՝ «ՈՒՂԵՑՈՒՅՑ»), Direct-ով ուղարկել ֆայլը/հղումը և մեկնաբանությանը պատասխանել «Ուղարկեցի Direct 📩»։
+4. Ամեն առավոտ գտնել AI-ի և մարքեթինգի նորություններ և առաջարկել ինձ 1 թեմա։
+
+ՏԵԽՆՈԼՈԳԻԱՆԵՐ. GitHub (կոդ + GitHub Actions ժամանակացույց), Supabase (բազա + Edge Function Telegram բոտի համար), Claude API (տեքստ և դիզայն)։
+
+ԿԱՆՈՆՆԵՐ (գրիր CLAUDE.md ֆայլում «Մշտական կանոններ» բաժնում).
+- Կոդ գրելուց առաջ ցույց տուր պլանը կարճ և սպասիր իմ հաստատմանը։
+- Գաղտնի բանալիները պահիր միայն GitHub Secrets-ում և .env-ում (ավելացրու .gitignore-ում)։ Բանալիներ չաթում ՄԻ խնդրիր. ասա՝ որտեղից գտնեմ, ինչ անունով և որտեղ դնեմ։
+- Եթե պետք է ծրագիր տեղադրել, նախ բացատրիր ինչու ու ինչպես։
+- Երբեք մի ջնջիր տվյալներ կամ ֆայլեր առանց իմ թույլտվության։
+- Ոչինչ մի հրապարակիր առանց իմ ✅-ի։
+- Ծախս պահանջող քայլից առաջ ասա մոտավոր գինը։
+- Սխալների դեպքում գրիր հասկանալի հաղորդագրություն հայերեն՝ ինչ եղավ, ինչու, ինչ անել։
+- Երբ ինչ-որ բան աշխատի, պահիր (commit) GitHub-ում։
+
+Սկսենք. ստեղծիր CLAUDE.md-ն, ցույց տուր ամբողջ նախագծի պլանը փուլերով և ասա առաջին քայլը։</div></div>
+<p>Claude-ը կպատասխանի պլանով։ Կարդա, հարցրու անհասկանալին, և երբ պատրաստ ես, գրիր <b>«այո, սկսիր»</b>։</p>
+<h3>3ա. Սովորեցնում ենք քո ոճը</h3>
+<div class="cp"><div class="h">📋 COPY արա ամբողջը → դիր Claude Code-ում → Enter</div><div class="b">Ահա իմ 5 լավագույն գրառումները։ Վերլուծիր ոճս (տոն, նախադասությունների երկարություն, սիրած բառեր, ինչ չեմ օգտագործում, ինչպես եմ սկսում և ավարտում) և պահիր brand/voice.md ֆայլում, որ ագենտը միշտ գրի այս ոճով։ Նաև գրիր, որ տեքստերը լինեն մարդկային, առանց AI արտահայտությունների, իսկ հայերենը՝ սրբագրված։
+1) [գրառում 1]
+2) [գրառում 2]
+3) [գրառում 3]
+4) [գրառում 4]
+5) [գրառում 5]</div></div>
+</section><section class="step"><h2><span class="num">4</span>Գաղտնի բանալիները. որտեղ ենք դնում</h2>
+<p>Ագենտին պետք են «բանալիներ». դրանք թույլտվություններ են Supabase-ին, Telegram-ին, Claude-ին, Meta-ին և այլն։ Բոլորը դնում ենք <b>նույն տեղում</b>.</p>
+<div class="you"><b class="t">👆 Ինչպես ավելացնել բանալի GitHub-ում (կրկնելու ես ամեն բանալու համար)</b><ol style="margin:0"><li>github.com → քո repo-ն → <b>Settings</b> (վերևի ցանկում)։</li><li>Ձախ կողմում <b>Secrets and variables → Actions</b>։</li><li><b>New repository secret</b> → <b>Name</b>-ում գրիր անունը ճիշտ այնպես, ինչպես Claude-ն է ասել (օր.՝ <code style='display:inline;padding:1pt 4pt'>TELEGRAM_BOT_TOKEN</code>) → <b>Secret</b>-ում տեղադրիր բանալին → <b>Add secret</b>։</li><li>Claude Code-ին գրիր միայն. <b>«Ավելացրեցի TELEGRAM_BOT_TOKEN-ը»</b>, ոչ թե բանալին ինքը։</li></ol></div>
+<div class="box warn"><b class="t">Եթե պատահաբար բանալին գրել ես չաթում</b>Գնա այդ ծառայության կայք, ջնջիր հին բանալին, ստեղծիր նորը և դիր միայն GitHub Secrets-ում։</div>
+</section><section class="step"><h2><span class="num">5</span>Supabase. ագենտի բազան</h2>
+<div class="you"><b class="t">👆 Supabase-ում</b><ol style="margin:0"><li>supabase.com → <b>New project</b> → անուն (օր.՝ marketing-agent), տարածաշրջան՝ <b>Frankfurt</b>, ուժեղ գաղտնաբառ → Create։</li><li><b>Project Settings → Data API</b> → պատճենիր <b>Project URL</b> → GitHub Secret՝ <code style='display:inline;padding:1pt 4pt'>SUPABASE_URL</code>։</li><li><b>Project Settings → API Keys → Secret keys</b> → պատճենիր → GitHub Secret՝ <code style='display:inline;padding:1pt 4pt'>SUPABASE_SERVICE_KEY</code> (⚠️ ոչ Publishable)։</li><li>supabase.com/dashboard/account/tokens → <b>Generate new token</b> → GitHub Secret՝ <code style='display:inline;padding:1pt 4pt'>SUPABASE_ACCESS_TOKEN</code> (որ Claude-ը կարողանա տեղադրել բոտի ֆունկցիան)։</li></ol></div>
+<div class="cp"><div class="h">📋 COPY արա ամբողջը → դիր Claude Code-ում → Enter</div><div class="b">Ավելացրեցի SUPABASE_URL, SUPABASE_SERVICE_KEY և SUPABASE_ACCESS_TOKEN GitHub Secrets-ում։ Պատրաստիր Supabase-ի աղյուսակները. drafts (սևագրեր և նրանց վիճակը), app_settings (կարգավորումներ և token-ներ, key/value), news (նորություններ, url-ը unique)։ Տուր ինձ SQL-ը և քայլ առ քայլ ասա՝ որտեղ տեղադրեմ Supabase-ի SQL Editor-ում։ Հետո ստուգիր, որ ագենտը կարողանում է կարդալ և գրել։</div></div>
+<div class="you"><b class="t">👆 Երբ Claude-ը տա SQL-ը</b><ol style="margin:0"><li>Supabase → ձախ ցանկում <b>SQL Editor</b> → <b>New query</b> → տեղադրիր → <b>Run</b> → պետք է տեսնես «Success»։</li></ol></div>
+</section><section class="step"><h2><span class="num">6</span>Claude API. ագենտի ուղեղը</h2>
+<div class="you"><b class="t">👆 Anthropic Console-ում</b><ol style="margin:0"><li>console.anthropic.com → <b>Billing</b> → լիցքավորիր փոքր գումար (օր.՝ $5–10) և դիր ամսական սահման (Limits)։</li><li><b>API Keys → Create Key</b> → անուն՝ marketing-agent → պատճենիր (ցույց է տրվում մեկ անգամ)։</li><li>GitHub Secret՝ <code style='display:inline;padding:1pt 4pt'>ANTHROPIC_API_KEY</code>։</li></ol></div>
+<div class="cp"><div class="h">📋 COPY արա ամբողջը → դիր Claude Code-ում → Enter</div><div class="b">Ավելացրեցի ANTHROPIC_API_KEY-ը։ Գրիր ագենտի այն մասը, որը թեմայից, հղումից կամ իմ տեքստից պատրաստում է սևագիր բոլոր հարթակների համար. Instagram caption (հուկ առաջին տողում, վերջում «Գրի՛ր «ԲԱՌ»» միայն եթե պարգև կա), Facebook, Threads (կարճ), LinkedIn (մասնագիտական), TikTok (կարճ)։ Օգտագործիր brand/voice.md ոճը։ Կեղծ թվեր և փաստեր չլինեն. եթե թիվ չգիտես, դիր [ԹԻՎ] և մի թող հրապարակել, մինչև ես չլրացնեմ։ Նաև սարքիր կարուսելի նկարներ (1080×1350) իմ գույներով՝ [գույներ]։ Ամսական ծախսը պահիր [օր.՝ $10]-ի սահմաններում և ասա՝ ինչքան կարժենա մեկ սևագիրը։</div></div>
+</section><section class="step"><h2><span class="num">7</span>Telegram բոտ. քո կառավարման վահանակը</h2>
+<div class="you"><b class="t">👆 Telegram-ում</b><ol style="margin:0"><li>Գտիր <b>@BotFather</b>-ին (կապույտ նշանով) → գրիր <code style='display:inline;padding:1pt 4pt'>/newbot</code>։</li><li>Անուն՝ օր. «Իմ ագենտը», username՝ պետք է ավարտվի <b>bot</b>-ով (օր.՝ my_marketing_agent_bot)։</li><li>BotFather-ը կտա token (<code style='display:inline;padding:1pt 4pt'>123456:ABC…</code>) → GitHub Secret՝ <code style='display:inline;padding:1pt 4pt'>TELEGRAM_BOT_TOKEN</code>։</li><li>Գտիր <b>@userinfobot</b>-ին → Start → քո ID-ն (թվեր) → GitHub Secret՝ <code style='display:inline;padding:1pt 4pt'>TELEGRAM_ADMIN_ID</code>։ Բոտը կլսի ՄԻԱՅՆ քեզ։</li></ol></div>
+<div class="cp"><div class="h">📋 COPY արա ամբողջը → դիր Claude Code-ում → Enter</div><div class="b">Ավելացրեցի TELEGRAM_BOT_TOKEN և TELEGRAM_ADMIN_ID։ Սարքիր Telegram բոտը Supabase Edge Function-ով (webhook), որ.
+- լսի միայն ինձ (TELEGRAM_ADMIN_ID), ուրիշներին չպատասխանի;
+- իմ ուղարկած թեման, հղումը, նկարը, վիդեոն կամ ֆայլը փոխանցի ագենտին (GitHub Actions) և անմիջապես պատասխանի «⏳ Աշխատում եմ…»;
+- ամեն սևագիր ուղարկի նկարներով և կոճակներով՝ ✅ Հրապարակել / ✏️ Փոխել / ❌ Չեղարկել;
+- եթե Reply եմ անում սևագրին և գրում ուղղումը, ագենտը փոխի սևագիրը;
+- սխալի դեպքում գրի հայերեն՝ ինչ եղավ և ինչ անեմ։
+Ինքդ տեղադրիր ֆունկցիան GitHub Actions-ով (SUPABASE_ACCESS_TOKEN) և միացրու webhook-ը։ Եթե ինձնից ինչ-որ բան պետք է, ասա քայլ առ քայլ։</div></div>
+<div class="you"><b class="t">👆 Ստուգում</b><ol style="margin:0"><li>Գրիր բոտին <b>/start</b>, հետո որևէ թեմա, օր. «3 սխալ Instagram-ի գովազդում»։ Մի քանի րոպեից պետք է գա սևագիրը կոճակներով։</li></ol></div>
+</section><section class="step"><h2><span class="num">8</span>Facebook + Instagram միացումը ագենտին</h2>
+<div class="you"><b class="t">👆 Նախապատրաստություն</b><ol style="margin:0"><li>Instagram → Profile → ☰ → Settings and privacy → <b>Account type and tools → Switch to professional account</b> (Business կամ Creator)։</li><li>Facebook Էջ (facebook.com/pages/create), որտեղ դու <b>լրիվ ադմին</b> ես։ Էջի Settings → <b>Linked accounts → Instagram → Connect</b>։</li></ol></div>
+<div class="you"><b class="t">👆 Meta-ի հավելվածը (developers.facebook.com)</b><ol style="margin:0"><li><b>My Apps → Create App</b> → անուն (օր.՝ My Marketing Agent) → Use case՝ <b>Manage everything on your Page</b> (և հետո ավելացրու Instagram-ի use case-ը) → Business portfolio՝ քոնը → Create։</li><li><b>App settings → Basic</b> → պատճենիր <b>App ID</b> և <b>App secret</b> → GitHub Secrets՝ <code style='display:inline;padding:1pt 4pt'>META_APP_ID</code>, <code style='display:inline;padding:1pt 4pt'>META_APP_SECRET</code>։</li><li><b>Tools → Graph API Explorer</b> → աջում ընտրիր քո հավելվածը → <b>User or Page</b>՝ Get User Access Token → նշիր թույլտվությունները. <b>pages_show_list, pages_read_engagement, pages_manage_posts, business_management</b> → <b>Generate Access Token</b> → Facebook-ի պատուհանում ընտրիր քո Էջը և Instagram-ը, մի հանիր նշումները → պատճենիր token-ը → GitHub Secret՝ <code style='display:inline;padding:1pt 4pt'>META_USER_TOKEN</code> (գործում է մոտ 1 ժամ, դրա համար հաջորդ քայլը արա անմիջապես)։</li><li>Instagram-ի համար. հավելվածում <b>Use cases → Instagram → API setup with Instagram login → Generate token</b> → մուտք Instagram-ով → պատճենիր → GitHub Secret՝ <code style='display:inline;padding:1pt 4pt'>IG_USER_TOKEN</code>։</li></ol></div>
+<div class="cp"><div class="h">📋 COPY արա ամբողջը → դիր Claude Code-ում → Enter</div><div class="b">Ավելացրեցի META_APP_ID, META_APP_SECRET, META_USER_TOKEN և IG_USER_TOKEN։ Սարքիր «Meta միացում» GitHub Action, որը.
+- ժամանակավոր token-ից ստանա Facebook Էջի մշտական token-ը, Էջի և Instagram հաշվի ID-ները և պահի Supabase-ի app_settings-ում (token-ները երբեք չտպի log-ում);
+- Instagram token-ը երկարացնի և ինքն ավտոմատ թարմացնի;
+- եթե թույլտվություն պակասում է, հայերեն ասի՝ որը և ինչպես ավելացնեմ։
+Հետո գրիր հրապարակման մասը. Instagram (կարուսել, մեկ նկար, Reels) և Facebook (նկարներ, վիդեո) և միացրու Telegram-ի ✅ կոճակին։ Ասա՝ որ կոճակը սեղմեմ GitHub-ում, որ միացումը գործարկեմ։</div></div>
+<div class="you"><b class="t">👆 Գործարկում</b><ol style="margin:0"><li>github.com → repo → <b>Actions</b> → «Meta միացում» → <b>Run workflow</b> → կանաչ ✅ = պատրաստ է։ Կարմիր ❌-ի դեպքում բացիր և կարդա հայերեն բացատրությունը, կամ պատճենիր այն Claude Code-ին։</li><li>Telegram-ում ✅ սեղմիր փորձնական սևագրի վրա և ստուգիր Instagram-ն ու Facebook-ը։</li></ol></div>
+</section><section class="step"><h2><span class="num">9</span>Threads</h2>
+<div class="you"><b class="t">👆 Threads-ի թույլտվությունը</b><ol style="margin:0"><li>Համոզվիր, որ Threads պրոֆիլ ունես (բացվում է Instagram հաշվով)։</li><li>developers.facebook.com → <b>Create App</b> → Use case՝ <b>Access the Threads API</b> → Create։</li><li>Use cases → Threads → <b>Customize</b> → թույլտվություններ՝ <b>threads_basic, threads_content_publish</b>։</li><li><b>App roles → Roles → Add People → Threads Tester</b> → քո Threads username-ը։ Threads հավելվածում. Settings → Account → <b>Website permissions → Invites → Accept</b>։</li><li>Threads հավելվածի App ID, App secret → GitHub Secrets՝ <code style='display:inline;padding:1pt 4pt'>THREADS_APP_ID</code>, <code style='display:inline;padding:1pt 4pt'>THREADS_APP_SECRET</code>։ User Token Generator-ով ստացած token-ը → <code style='display:inline;padding:1pt 4pt'>THREADS_USER_TOKEN</code>։</li></ol></div>
+<div class="cp"><div class="h">📋 COPY արա ամբողջը → դիր Claude Code-ում → Enter</div><div class="b">Ավելացրեցի THREADS_APP_ID, THREADS_APP_SECRET և THREADS_USER_TOKEN։ «Meta միացում»-ին ավելացրու Threads-ը. token-ը փոխիր 60-օրյայի, պահիր app_settings-ում և թարմացրու ավտոմատ։ Ավելացրու Threads-ում հրապարակումը (տեքստ + նկար կամ վիդեո, մինչև 500 նիշ) ✅ կոճակին։</div></div>
+</section><section class="step"><h2><span class="num">10</span>Բառ-կանչ → ավտոմատ Direct</h2>
+<p>Մեկնաբանությունում «ՈՒՂԵՑՈՒՅՑ» գրողին ագենտը Direct-ով ուղարկում է ֆայլը։ Իսկ Direct-ի սովորական նամակներին պատրաստում է պատասխանի սևագիր ու ուղարկում է միայն քո ✅-ից հետո։</p>
+<div class="you"><b class="t">👆 Թույլտվություններ</b><ol style="margin:0"><li>Meta հավելվածում ավելացրու. <b>instagram_manage_comments, instagram_manage_messages, pages_messaging, pages_manage_metadata</b>։</li><li>Instagram → Settings → Messages and story replies → Message controls → Connected tools → <b>Allow access to messages</b> → միացրու։</li><li>Մինչև Meta-ի ստուգումը (App Review) Direct-ը աշխատում է միայն Tester հաշիվների հետ. App roles → Add People → <b>Instagram Tester</b>։</li><li>Բոլոր հետևորդների համար. <b>App Review → Permissions and Features → Request advanced access</b> 4 թույլտվությունների համար + կարճ էկրանի տեսագրություն + Privacy Policy էջ (տես քայլ 11)։ Պատասխանը սովորաբար գալիս է մի քանի օրում։</li></ol></div>
+<div class="cp"><div class="h">📋 COPY արա ամբողջը → դիր Claude Code-ում → Enter</div><div class="b">Սարքիր Direct-ի և մեկնաբանությունների ավտոմատացումը.
+- ամեն 2 րոպեն մեկ ստուգիր իմ վերջին գրառումների մեկնաբանությունները; եթե մեկնաբանությունում կա գրառման բառ-կանչը (թույլ տուր 1 տառի սխալ և լատինատառ գրել), ուղարկիր այդ մարդուն private reply Direct-ով՝ ֆայլի կամ հղման հետ, և մեկնաբանությանը պատասխանիր «Ուղարկեցի Direct 📩»; ամեն մեկնաբանությանը՝ մեկ անգամ;
+- Direct-ի նոր նամակները ուղարկիր ինձ Telegram-ով՝ պատասխանի սևագրով և ✅ Ուղարկել / ✏️ Փոխել / 🙈 Բաց թողնել կոճակներով; ուղարկիր միայն ✅-ից հետո, միայն 24 ժամվա պատուհանում;
+- եթե մեկը գրում է DELETE, ջնջիր նրա տվյալները և հաստատիր;
+- սարքիր /dm_test հրամանը, որը ստուգում է բոլոր թույլտվությունները ✅/❌-ով;
+- պատրաստիր App Review-ի համար տեքստերը անգլերեն (յուրաքանչյուր թույլտվության համար) և էկրանի տեսագրության քայլերը։</div></div>
+</section><section class="step"><h2><span class="num">11</span>Կայք՝ Privacy և Terms էջերով (LinkedIn, TikTok, Meta)</h2>
+<p>LinkedIn-ը, TikTok-ը և Meta-ի ստուգումը պահանջում են կայք՝ Privacy Policy և Terms էջերով, իսկ LinkedIn-ին ու TikTok-ին պետք է նաև «callback» էջ։</p>
+<div class="cp"><div class="h">📋 COPY արա ամբողջը → դիր Claude Code-ում → Enter</div><div class="b">Սարքիր պարզ կայք site/ թղթապանակում. գլխավոր էջ (իմ մասին), privacy.html (ինչ տվյալներ է ագենտը օգտագործում, Direct և մեկնաբանություններ, 30 օր պահում, DELETE-ով ջնջում), terms.html և callback.html (ցույց տա URL-ի code-ը, որ պատճենեմ)։ Տեղադրենք Cloudflare-ում անվճար և միացնենք իմ [դոմեն]-ին։ Ասա քայլ առ քայլ, թե ինչ սեղմեմ Cloudflare-ում։</div></div>
+<div class="you"><b class="t">👆 Cloudflare-ում (Claude-ը կասի մանրամասն)</b><ol style="margin:0"><li>Workers & Pages → Create → <b>Connect to Git</b> → ընտրիր repo-ն → Deploy։</li><li><b>Custom domains</b> → ավելացրու քո դոմենը։ Ստուգիր՝ քոդոմենը/privacy և քոդոմենը/terms։</li></ol></div>
+</section><section class="step"><h2><span class="num">12</span>LinkedIn միացումը ագենտին</h2>
+<div class="you"><b class="t">👆 linkedin.com/developers/apps</b><ol style="margin:0"><li><b>Create app</b> → App name, LinkedIn Page (պետք է ունենաս էջ, կարող ես բացել For Business → Create a Company Page), Privacy policy URL՝ <code style='display:inline;padding:1pt 4pt'>https://քոդոմենը/privacy</code>, լոգո → Create։</li><li><b>Settings → Verify</b> → բացիր հղումը էջի ադմինի հաշվով → Approve։</li><li><b>Products</b> → ավելացրու <b>Sign In with LinkedIn using OpenID Connect</b> և <b>Share on LinkedIn</b> (անձնական պրոֆիլից հրապարակելու համար)։ Ընկերության էջից հրապարակելու համար պետք է <b>Community Management API</b>, որը պահանջում է հայտ և LinkedIn-ի հաստատում։</li><li><b>Auth → Authorized redirect URLs</b> → <code style='display:inline;padding:1pt 4pt'>https://քոդոմենը/callback</code>։</li><li><b>Auth</b>-ից Client ID և Primary Client Secret → GitHub Secrets՝ <code style='display:inline;padding:1pt 4pt'>LINKEDIN_CLIENT_ID</code>, <code style='display:inline;padding:1pt 4pt'>LINKEDIN_CLIENT_SECRET</code>։</li></ol></div>
+<div class="cp"><div class="h">📋 COPY արա ամբողջը → դիր Claude Code-ում → Enter</div><div class="b">Ավելացրեցի LINKEDIN_CLIENT_ID և LINKEDIN_CLIENT_SECRET։ Սարքիր «LinkedIn/TikTok միացում» GitHub Action (OAuth, redirect՝ https://[դոմեն]/callback). առաջին գործարկումը log-ում տա հղում, ես բացեմ, Allow սեղմեմ, callback էջից պատճենեմ code-ը և երկրորդ գործարկմանը տամ այն։ Token-ը պահիր app_settings-ում։ LinkedIn-ի token-ը գործում է 60 օր. 7 օր առաջ Telegram-ով հիշեցրու ինձ նորից միացնել։ Ավելացրու LinkedIn-ում հրապարակումը. կարուսելը որպես PDF document post, տեքստը մասնագիտական՝ 600–1200 նիշ։</div></div>
+<div class="you"><b class="t">👆 Գործարկում</b><ol style="margin:0"><li>Actions → «LinkedIn/TikTok միացում» → Run workflow → <b>linkedin</b> → log-ում բացիր հղումը → Allow → callback էջից պատճենիր code-ը → նորից Run workflow՝ code-ով։</li></ol></div>
+</section><section class="step"><h2><span class="num">13</span>TikTok միացումը ագենտին</h2>
+<div class="you"><b class="t">👆 developers.tiktok.com</b><ol style="margin:0"><li>Մուտք TikTok հաշվով → <b>Manage apps → Connect an app</b>։</li><li>App details. անուն, լոգո, նկարագրություն, Terms՝ <code style='display:inline;padding:1pt 4pt'>https://քոդոմենը/terms</code>, Privacy՝ <code style='display:inline;padding:1pt 4pt'>https://քոդոմենը/privacy</code>, Platform՝ <b>Web</b>։</li><li><b>Add products</b>. <b>Login Kit</b> (Redirect URI՝ <code style='display:inline;padding:1pt 4pt'>https://քոդոմենը/callback</code>) և <b>Content Posting API</b>։ Scopes՝ <b>user.info.basic, video.upload</b> (ուղիղ հրապարակման համար՝ նաև video.publish)։</li><li><b>URL properties → Verify domain</b> → TikTok-ի TXT գրառումը ավելացրու Cloudflare → DNS → Add record (TXT) → Verify։</li><li>Client key և Client secret → GitHub Secrets՝ <code style='display:inline;padding:1pt 4pt'>TIKTOK_CLIENT_KEY</code>, <code style='display:inline;padding:1pt 4pt'>TIKTOK_CLIENT_SECRET</code>։ Մինչ ստուգումը կարող ես փորձել <b>Sandbox</b>-ում (ավելացրու քո հաշիվը որպես Target user)։</li><li><b>Submit for review</b>՝ կարճ demo վիդեոյով, թե ինչպես է հավելվածը հրապարակում։</li></ol></div>
+<div class="cp"><div class="h">📋 COPY արա ամբողջը → դիր Claude Code-ում → Enter</div><div class="b">Ավելացրեցի TIKTOK_CLIENT_KEY և TIKTOK_CLIENT_SECRET։ «LinkedIn/TikTok միացում»-ին ավելացրու TikTok-ը (նույն ձևով՝ հղում → Allow → code)։ Գրիր TikTok-ի հրապարակումը. Reels վիդեո և ֆոտո-կարուսել, PULL_FROM_URL՝ իմ դոմենի /media հասցեից։ Սկզբում ուղարկիր TikTok-ի Inbox (ես հեռախոսով կավելացնեմ երաժշտություն և կհրապարակեմ), իսկ ստուգումն անցնելուց հետո միացրու ուղիղ հրապարակումը։ Access token-ը թարմացրու ավտոմատ։</div></div>
+</section><section class="step"><h2><span class="num">14</span>Ժամանակացույց և ամենօրյա ռեպորտներ</h2>
+<div class="cp"><div class="h">📋 COPY արա ամբողջը → դիր Claude Code-ում → Enter</div><div class="b">Սարքիր GitHub Actions ժամանակացույց (Երևանի ժամով).
+- ամեն առավոտ 09:00 գտիր AI-ի և մարքեթինգի թարմ նորություններ (RSS + Google News) և Telegram-ով առաջարկիր 1 թեմա՝ [🖼 Կարուսել][🎬 Reels][🔄 Այլ թեմա][❌] կոճակներով;
+- ամեն երկուշաբթի ուղարկիր շաբաթվա ռեպորտ. reach, պահպանումներ, մեկնաբանություններ, լավագույն 2 գրառումը և 3 գաղափար հաջորդ շաբաթվա համար;
+- token-ների ժամկետի հիշեցումներ;
+- ամեն ինչ հայերեն, կարճ, և ոչինչ չհրապարակել առանց իմ ✅-ի։</div></div>
+<h3>Ամեն օր ինչպես ես օգտագործում</h3>
+<table><tr><th>Դու գրում ես բոտին</th><th>Ագենտը անում է</th></tr>
+<tr><td>Թեմա. «5 AI գործիք փոքր բիզնեսի համար»</td><td>Հետազոտում է, գրում 5 հարթակի տեքստ, սարքում կարուսել → ✅ / ✏️</td></tr>
+<tr><td>Հղում հոդվածի կամ Reels-ի</td><td>Կարդում է և պատրաստում քո ոճով գրառում</td></tr>
+<tr><td>Վիդեո + «ռիլ»</td><td>Պատրաստում է Reels բոլոր հարթակների համար</td></tr>
+<tr><td>Reply սևագրին. «ավելի կարճ»</td><td>Ուղղում է սևագիրը</td></tr>
+<tr><td>✅</td><td>Հրապարակում է ընտրված հարթակներում և ուղարկում հղումները</td></tr></table>
+</section><section class="step"><h2><span class="num">15</span>Եթե ինչ-որ բան չի աշխատում</h2>
+<table><tr><th>Խնդիր</th><th>Ինչ անել</th></tr>
+<tr><td>GitHub Actions-ում կարմիր ❌</td><td>Բացիր → կարդա սխալը → պատճենիր և տեղադրիր Claude Code-ում՝ «Ահա սխալը, ուղղիր»</td></tr>
+<tr><td>«Token expired / session has expired»</td><td>Ստացիր նոր token (նույն քայլերով), թարմացրու GitHub Secret-ը, նորից գործարկիր միացումը</td></tr>
+<tr><td>«Permission» / «թույլտվություն պակասում է»</td><td>Token ստանալիս նշիր բոլոր թույլտվությունները, Facebook-ի պատուհանում «Edit access»-ով մի հանիր Էջի/Instagram-ի նշումը</td></tr>
+<tr><td>Instagram-ը չի հրապարակում</td><td>Ստուգիր՝ Professional է և կապված է Facebook Էջին, IG_USER_TOKEN-ը նոր է</td></tr>
+<tr><td>Direct-ը աշխատում է միայն ինձ համար</td><td>Նորմալ է մինչև App Review. ավելացրու Tester-ներ կամ ներկայացրու ստուգման</td></tr>
+<tr><td>LinkedIn-ը 60 օր հետո դադարեց</td><td>Կրկնիր քայլ 12-ի «Գործարկում»-ը</td></tr>
+<tr><td>Բոտը չի պատասխանում</td><td>Claude Code-ին գրիր. «Բոտը չի պատասխանում, ստուգիր webhook-ը և Edge Function-ի log-երը»</td></tr></table>
+<div class="cp"><div class="h">📋 COPY արա ամբողջը → դիր Claude Code-ում → Enter</div><div class="b">Ստուգիր ամբողջ ագենտը. բոլոր միացումները (Supabase, Telegram, Claude, Facebook, Instagram, Threads, LinkedIn, TikTok), token-ների ժամկետները և ժամանակացույցը։ Տուր ինձ հայերեն ցուցակ ✅/❌-ով և ❌-երի համար՝ ինչ անեմ քայլ առ քայլ։</div></div>
+<div class="box" style="margin-top:10pt"><b class="t">Հիշիր</b>Claude Code-ը քո թիմակիցն է. եթե ինչ-որ բան պարզ չէ, գրիր իրեն քո բառերով՝ «չհասկացա, բացատրիր ավելի պարզ», «ցույց տուր, թե որտեղ սեղմեմ»։ Ագենտը տալիս է ժամանակ, իսկ քո ձայնն ու փորձը՝ տարբերություն։<br><br><b>Վարսինե Հովհաննիսյան</b> · @varsinne_</div>
+</section></body></html>
