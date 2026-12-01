@@ -81,6 +81,12 @@ card(s, 0.6, 5.3, 12.1, 1.1, "gray", "Planned or reactive change? (from class)",
 source(s, "Source: Engadget (June 11, 2026), citing Anthropic's statement to Wired.");
 s.addNotes("Anthropic is the company behind Claude. In June 2026 its new model, Claude Fable 5, had a hidden rule. It gave weaker answers to people who were trying to train a rival AI. Users were not told. Researchers found it and were angry. Anthropic apologized, explained, and made the rule visible, but it kept the rule. In class we learned planned versus reactive change: the product change was planned, but the communication was reactive.");
 
+// 3b Video (embedded, plays from USB)
+s = pres.addSlide({ masterName: "DARK", sectionTitle: "Opening" });
+s.addText("Our Video", { x: 0.6, y: 0.3, w: 12, h: 0.5, fontSize: 24, bold: true, fontFace: "Cambria", color: "FFFFFF", isTextBox: true, margin: 0 });
+s.addMedia({ type: "video", path: "topic6_video.mp4", cover: "data:image/jpeg;base64," + require("fs").readFileSync("topic6_video_poster.jpg").toString("base64"), x: 1.55, y: 0.95, w: 10.23, h: 5.75 });
+s.addNotes("Click the video to play it.");
+
 // 4 Part 1
 pres.addSection({ title: "Part 1 - Why it matters" });
 divider("Part 1 - Why it matters", "PART 1", "Why Change Management Matters Today", "Shown through Anthropic's situation");
