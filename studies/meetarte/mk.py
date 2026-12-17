@@ -212,7 +212,7 @@ def make(out, author):
     c("«Հետազոտության պլանավորում և մեթոդներ նորարարության և ձեռնարկատիրության ոլորտում» առարկայից", 12)
     c(f"Թեմա՝ {TOPIC}", 13, True, 24)
     p = d.add_paragraph(); p.paragraph_format.space_before = Pt(110); p.alignment = WD_ALIGN_PARAGRAPH.RIGHT
-    p.add_run(f"Կատարեց՝ {author}\nՇուկայագիտություն (մարքեթինգ), 1-ին կուրս\nԴասախոս՝ Վ. Ալեքսանյան")
+    p.add_run(f"Կատարեցին՝ {author}\nՇուկայագիտություն (մարքեթինգ), 1-ին կուրս\nԴասախոս՝ Վ. Ալեքսանյան")
     c("Երևան 2026", 12, False, 80)
     d.add_paragraph().add_run().add_break(WD_BREAK.PAGE)
     p = d.add_paragraph(); r = p.add_run("Բովանդակություն"); r.bold = True; r.font.size = Pt(14)
@@ -246,5 +246,5 @@ def make(out, author):
         d.add_paragraph(f"{i}. {x}").paragraph_format.space_after = Pt(1)
     d.save(out)
 
-make(sys.argv[1], "Վարսինե Հովհաննիսյան")
+make(sys.argv[1], "Վարսինե Հովհաննիսյան\nՄիլենա Ասատրյան")
 print("ok")
