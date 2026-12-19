@@ -120,6 +120,7 @@ def build(R, out, toc_pages=None):
                 sp = d.add_paragraph(); sp.paragraph_format.space_after = Pt(4)
                 src = d.paragraphs[-1]
                 if len(b) > 5: pass
+    d.add_paragraph().add_run().add_break(WD_BREAK.PAGE)
     d.add_heading("References", level=1)
     for ref in sorted(R["refs"]):
         p = d.add_paragraph(ref); p.paragraph_format.left_indent = Cm(1.25); p.paragraph_format.first_line_indent = Cm(-1.25)
