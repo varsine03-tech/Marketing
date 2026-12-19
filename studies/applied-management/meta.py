@@ -4,6 +4,7 @@ H = lambda t: ["h2", t]
 R = {
 "title": "Vertical Integration as a Strategic Tool: The Case of Meta Platforms, Inc. and Instagram",
 "subtitle": "Horizontal, backward and forward integration and their impact on the value chain",
+"appendix": False,
 "author": "Milena Asatryan",
 "sections": [
 ["Introduction", [

@@ -4,6 +4,7 @@ H = lambda t: ["h2", t]
 R = {
 "title": "Vertical Integration as a Strategic Tool: The Case of TikTok (ByteDance Ltd.)",
 "subtitle": "From short videos to commerce: integration across the TikTok value chain",
+"appendix": False,
 "author": "Varsine Hovhannisyan",
 "sections": [
 ["Introduction", [

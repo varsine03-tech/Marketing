@@ -127,9 +127,10 @@ def build(R, out, toc_pages=None):
         p = d.add_paragraph(ref); p.paragraph_format.left_indent = Cm(1.25); p.paragraph_format.first_line_indent = Cm(-1.25)
         p.paragraph_format.space_after = Pt(4); p.alignment = WD_ALIGN_PARAGRAPH.LEFT
     # appendix: presentation summary
-    d.add_heading("Appendix. Key Findings for the Oral Presentation", level=1)
-    for x in R["summary"]:
-        q = d.add_paragraph(style="List Number"); q.add_run(x); q.alignment = WD_ALIGN_PARAGRAPH.JUSTIFY
+    if R.get("appendix", True):
+        d.add_heading("Appendix. Key Findings for the Oral Presentation", level=1)
+        for x in R["summary"]:
+            q = d.add_paragraph(style="List Number"); q.add_run(x); q.alignment = WD_ALIGN_PARAGRAPH.JUSTIFY
     cp = d.core_properties; cp.author = R["author"]; cp.last_modified_by = R["author"]; cp.title = R["title"]; cp.comments = ""
     d.save(out)
 
