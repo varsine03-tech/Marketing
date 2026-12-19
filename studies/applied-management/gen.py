@@ -35,6 +35,7 @@ def build(R, out, toc_pages=None):
             if k in rf.attrib: del rf.attrib[k]
         h.paragraph_format.space_before = Pt(12 if lvl == 1 else 8); h.paragraph_format.space_after = Pt(6)
         h.paragraph_format.line_spacing = 1.5; h.paragraph_format.keep_with_next = True
+        if lvl == 1: h.paragraph_format.page_break_before = True
     sec = d.sections[0]
     sec.left_margin = sec.right_margin = sec.top_margin = sec.bottom_margin = Cm(2.5)
     sec.different_first_page_header_footer = True
@@ -76,7 +77,6 @@ def build(R, out, toc_pages=None):
         run = p.add_run(h); run.bold = (lvl == 1)
         pg = (toc_pages or {}).get(h, "")
         p.add_run("\t" + str(pg))
-    d.add_paragraph().add_run().add_break(WD_BREAK.PAGE)
 
     tcount = [0]
     def body_par(t):
@@ -115,18 +115,18 @@ def build(R, out, toc_pages=None):
                 for row in t.rows:
                     for i, w in enumerate(widths): row.cells[i].width = Cm(w)
                     for cell in row.cells: cell.paragraphs[0].paragraph_format.line_spacing = 1.0
+                for row in t.rows:
+                    trPr = row._tr.get_or_add_trPr(); cs_ = OxmlElement("w:cantSplit"); trPr.append(cs_)
                 for row in t.rows[:-1]:
                     for cell in row.cells: cell.paragraphs[0].paragraph_format.keep_with_next = True
                 sp = d.add_paragraph(); sp.paragraph_format.space_after = Pt(4)
                 src = d.paragraphs[-1]
                 if len(b) > 5: pass
-    d.add_paragraph().add_run().add_break(WD_BREAK.PAGE)
     d.add_heading("References", level=1)
     for ref in sorted(R["refs"]):
         p = d.add_paragraph(ref); p.paragraph_format.left_indent = Cm(1.25); p.paragraph_format.first_line_indent = Cm(-1.25)
         p.paragraph_format.space_after = Pt(4); p.alignment = WD_ALIGN_PARAGRAPH.LEFT
     # appendix: presentation summary
-    d.add_paragraph().add_run().add_break(WD_BREAK.PAGE)
     d.add_heading("Appendix. Key Findings for the Oral Presentation", level=1)
     for x in R["summary"]:
         q = d.add_paragraph(style="List Number"); q.add_run(x); q.alignment = WD_ALIGN_PARAGRAPH.JUSTIFY

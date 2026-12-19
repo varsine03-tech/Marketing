@@ -74,7 +74,7 @@ H("3.2 Contribution to the Overall Strategy"),
 "• **Better data and measurement.** Owning the path from video to purchase shows advertisers exactly which content leads to sales.",
 "• **Economies of scope.** Technology and talent are shared across ByteDance products such as Douyin, TikTok, CapCut and Lemon8.",
 "Integration has also streamlined TikTok’s operations and enhanced efficiency. Because creation (CapCut), music (SoundOn), recommendation, advertising and shopping are all inside one system, a creator can make a video, add licensed music, tag a product and sell it without leaving ByteDance’s products. One algorithm serves both entertainment and commerce, so every view also improves product recommendations, and the same technology built for Douyin in China is reused for TikTok worldwide, which lowers development costs.",
-"These benefits support TikTok’s organisational goals of increasing user engagement, growing advertising revenue and building commerce as a second major revenue source. According to press reports, ByteDance’s revenue continued to grow strongly in 2023–2024, and TikTok Shop’s gross merchandise value increased quickly after its launch in the United States, showing that the integrated model supports the company’s growth objectives.",
+"These benefits support TikTok’s organisational goals of increasing user engagement, growing advertising revenue and building commerce as a second major revenue source.",
 ]],
 ["5. Challenges and Risks of Vertical Integration", [
 "The assignment asks to discuss operational inefficiencies, capital requirements and overextension. All three appeared in TikTok’s integration, together with a very strong political and regulatory risk.",
