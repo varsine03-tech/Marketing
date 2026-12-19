@@ -4,7 +4,7 @@ H = lambda t: ["h2", t]
 R = {
 "title": "Vertical Integration as a Strategic Tool: The Case of Meta Platforms, Inc. and Instagram",
 "subtitle": "Horizontal, backward and forward integration and their impact on the value chain",
-"author": "Varsine Hovhannisyan",
+"author": "Milena Asatryan",
 "sections": [
 ["Introduction", [
 "This report analyses how Meta Platforms, Inc., the owner of Facebook, Instagram, WhatsApp and Messenger, has used integration as a strategic tool, with Instagram as the central example. The analysis follows the three areas set out in the Second Mid-Term Exam assignment: (1) an overview of the company’s forward, backward and horizontal integration; (2) a value chain analysis showing which primary and support activities were strengthened by integration; and (3) the strategic benefits and challenges of integration, including operational inefficiencies, capital requirements and overextension, and how the company managed them.",

@@ -4,7 +4,7 @@ H = lambda t: ["h2", t]
 R = {
 "title": "Vertical Integration as a Strategic Tool: The Case of TikTok (ByteDance Ltd.)",
 "subtitle": "From short videos to commerce: integration across the TikTok value chain",
-"author": "Milena Asatryan",
+"author": "Varsine Hovhannisyan",
 "sections": [
 ["Introduction", [
 "This report analyses how TikTok, the short-video platform owned by the Chinese technology company ByteDance Ltd., has used integration as a strategic tool to become one of the most influential consumer platforms in the world. The analysis follows the three areas set out in the Second Mid-Term Exam assignment: (1) an overview of the company’s forward, backward and horizontal integration; (2) a value chain analysis showing which primary and support activities were strengthened by integration; and (3) the strategic benefits and challenges of integration, including operational inefficiencies, capital requirements and overextension, and how the company managed them.",

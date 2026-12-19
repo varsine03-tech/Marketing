@@ -129,6 +129,7 @@ def build(R, out, toc_pages=None):
     d.add_heading("Appendix. Key Findings for the Oral Presentation", level=1)
     for x in R["summary"]:
         q = d.add_paragraph(style="List Number"); q.add_run(x); q.alignment = WD_ALIGN_PARAGRAPH.JUSTIFY
+    cp = d.core_properties; cp.author = R["author"]; cp.last_modified_by = R["author"]; cp.title = R["title"]; cp.comments = ""
     d.save(out)
 
 def pdf(docx, outdir):
