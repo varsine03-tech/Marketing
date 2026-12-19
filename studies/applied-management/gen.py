@@ -115,6 +115,8 @@ def build(R, out, toc_pages=None):
                 for row in t.rows:
                     for i, w in enumerate(widths): row.cells[i].width = Cm(w)
                     for cell in row.cells: cell.paragraphs[0].paragraph_format.line_spacing = 1.0
+                for row in t.rows[:-1]:
+                    for cell in row.cells: cell.paragraphs[0].paragraph_format.keep_with_next = True
                 sp = d.add_paragraph(); sp.paragraph_format.space_after = Pt(4)
                 src = d.paragraphs[-1]
                 if len(b) > 5: pass
