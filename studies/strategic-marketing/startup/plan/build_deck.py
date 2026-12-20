@@ -8,8 +8,9 @@ from pptx.chart.data import CategoryChartData
 from pptx.enum.chart import XL_CHART_TYPE, XL_LEGEND_POSITION, XL_LABEL_POSITION
 import content as C
 
-NAVY = RGBColor(0x14, 0x1F, 0x3F); GOLD = RGBColor(0xE8, 0xA3, 0x17); GREY = RGBColor(0x59, 0x59, 0x59)
-BG = RGBColor(0xF4, 0xF5, 0xF7); WHITE = RGBColor(0xFF, 0xFF, 0xFF); LIGHT = RGBColor(0xDC, 0xE3, 0xF0)
+NAVY = RGBColor(0x0F, 0x1E, 0x3E); GOLD = RGBColor(0xE7, 0x95, 0x01); GREY = RGBColor(0x55, 0x5B, 0x6B)
+BG = RGBColor(0xFF, 0xFF, 0xFF); WHITE = RGBColor(0xFF, 0xFF, 0xFF); LIGHT = RGBColor(0xDC, 0xE3, 0xF0)
+CARD = RGBColor(0xF3, 0xF5, 0xF9); ZEBRA = RGBColor(0xF6, 0xF7, 0xFA)
 FONT = "Sylfaen"
 p = Presentation(); p.slide_width = Inches(13.333); p.slide_height = Inches(7.5)
 BL = p.slide_layouts[6]
@@ -29,7 +30,8 @@ def txt(s, x, y, w, h, text, size=16, bold=False, col=NAVY, align=PP_ALIGN.LEFT,
         para.space_after = Pt(4)
     return tb
 
-def box(s, x, y, w, h, col=WHITE, line=None):
+def box(s, x, y, w, h, col=None, line=None):
+    col = CARD if col is None else col
     r = s.shapes.add_shape(MSO_SHAPE.ROUNDED_RECTANGLE, Inches(x), Inches(y), Inches(w), Inches(h))
     r.adjustments[0] = 0.08; r.fill.solid(); r.fill.fore_color.rgb = col
     if line: r.line.color.rgb = line; r.line.width = Pt(1)
@@ -39,8 +41,8 @@ def box(s, x, y, w, h, col=WHITE, line=None):
 def frame(title, kicker=None):
     n[0] += 1
     s = p.slides.add_slide(BL); bg(s)
-    s.shapes.add_picture("vahan_logo.png", Inches(12.35), Inches(0.3), height=Inches(0.62))
-    txt(s, 0.6, 0.35, 11.4, 0.8, title, 28, True)
+    s.shapes.add_picture("vahan_logo.png", Inches(12.2), Inches(0.22), height=Inches(0.8))
+    txt(s, 0.6, 0.35, 11.4, 0.8, title, 28 if len(title) <= 42 else 23, True)
     bar = s.shapes.add_shape(MSO_SHAPE.RECTANGLE, Inches(0.6), Inches(1.12), Inches(0.9), Inches(0.06))
     bar.fill.solid(); bar.fill.fore_color.rgb = GOLD; bar.line.fill.background()
     txt(s, 0.6, 7.0, 9, 0.3, "Vahan · Ռազմավարական մարքեթինգ · ԵՊՀ, 2026", 10, col=GREY)
@@ -68,17 +70,20 @@ def table(s, x, y, w, rows, widths, size=12, rh=0.42):
             cell = t.cell(r, c); cell.text = ""; para = cell.text_frame.paragraphs[0]
             run = para.add_run(); run.text = str(v); run.font.size = Pt(size); run.font.name = FONT
             run.font.bold = (r == 0); run.font.color.rgb = WHITE if r == 0 else NAVY
-            cell.fill.solid(); cell.fill.fore_color.rgb = NAVY if r == 0 else (WHITE if r % 2 else BG)
+            cell.fill.solid(); cell.fill.fore_color.rgb = NAVY if r == 0 else (WHITE if r % 2 else ZEBRA)
             cell.margin_left = cell.margin_right = Inches(0.08)
     return t
 
 # 1 title
 n[0] += 1
-s = p.slides.add_slide(BL); bg(s, NAVY)
-s.shapes.add_picture("vahan_logo.png", Inches(0.9), Inches(1.6), height=Inches(3.2))
-txt(s, 4.4, 1.6, 8.3, 1.2, "Ձայնը նրանն է։\nԲայց դա նա՞ է։", 40, True, WHITE)
-txt(s, 4.4, 3.4, 8.3, 1.2, "Vahan-ի մարքեթինգային պլանը. ընտանիքը AI կեղծ ձայներից և կեղծ «բանկի» զանգերից պաշտպանող ծառայություն", 18, False, LIGHT)
-txt(s, 4.4, 5.3, 8.3, 0.9, "Վարսինե Հովհաննիսյան · «Մարքեթինգ», մագիստրատուրա\nՌազմավարական մարքեթինգ · ԵՊՀ, 2026", 14, False, GOLD)
+s = p.slides.add_slide(BL); bg(s, WHITE)
+s.shapes.add_picture("vahan_logo.png", Inches(1.0), Inches(0.9), height=Inches(4.4))
+bar = s.shapes.add_shape(MSO_SHAPE.RECTANGLE, Inches(5.0), Inches(1.25), Inches(0.08), Inches(3.7)); bar.fill.solid(); bar.fill.fore_color.rgb = GOLD; bar.line.fill.background()
+txt(s, 5.45, 1.15, 7.4, 1.7, "Ձայնը նրանն է։\nԲայց դա նա՞ է։", 40, True, NAVY)
+txt(s, 5.45, 3.2, 7.2, 1.6, "Vahan-ի մարքեթինգային պլանը. ընտանիքը AI կեղծ ձայներից և կեղծ «բանկի» զանգերից պաշտպանող ծառայություն", 18, False, GREY)
+band = s.shapes.add_shape(MSO_SHAPE.RECTANGLE, 0, Inches(6.0), p.slide_width, Inches(1.5)); band.fill.solid(); band.fill.fore_color.rgb = NAVY; band.line.fill.background()
+txt(s, 1.0, 6.25, 8, 1.0, "Վարսինե Հովհաննիսյան · «Մարքեթինգ», մագիստրատուրա\nՌազմավարական մարքեթինգ · ԵՊՀ, 2026", 14, False, WHITE)
+txt(s, 9.0, 6.45, 3.4, 0.6, "Ստուգիր այլ ուղիով", 16, True, GOLD, PP_ALIGN.RIGHT)
 
 # 2 problem
 s = frame("Խնդիրը. խաբեբան հիմա խոսում է քո ընտանիքի անդամի ձայնով")
