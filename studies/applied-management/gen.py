@@ -124,7 +124,7 @@ def build(R, out, toc_pages=None):
                 if len(b) > 5: pass
     d.add_heading("References", level=1)
     for ref in sorted(R["refs"]):
-        p = d.add_paragraph(ref); p.paragraph_format.left_indent = Cm(1.25); p.paragraph_format.first_line_indent = Cm(-1.25)
+        p = d.add_paragraph(ref); p.alignment = WD_ALIGN_PARAGRAPH.JUSTIFY; p.paragraph_format.left_indent = Cm(1.25); p.paragraph_format.first_line_indent = Cm(-1.25)
         p.paragraph_format.space_after = Pt(4); p.alignment = WD_ALIGN_PARAGRAPH.LEFT
     # appendix: presentation summary
     if R.get("appendix", True):
