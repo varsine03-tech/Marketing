@@ -315,11 +315,10 @@ xr = X0 + colw + Inches(0.4)
 box_text(box(s, xr, Y0, colw, Inches(0.6), fill=NAVY),
          ["Պրոֆեսորադասախոսական կազմի փորձի փոխանակում"], size=17, align=PP_ALIGN.CENTER)
 ex = ["Էրազմուս+ «Միջազգային ակադեմիական շաբաթ»",
-      "Բրատիսլավայի տնտեսագիտության և գործարարության համալսարան",
       "Դասախոսների փոխանակման ծրագիր"]
 for i, h in enumerate(ex):
-    y = Y0 + Inches(0.8) + i * Inches(1.48)
-    box_text(box(s, xr, y, colw, Inches(1.3), fill=BLUE), [h], size=17, align=PP_ALIGN.CENTER)
+    y = Y0 + Inches(0.8) + i * Inches(2.25)
+    box_text(box(s, xr, y, colw, Inches(2.05), fill=BLUE), [h], size=20, align=PP_ALIGN.CENTER)
 
 # 10. Partners — three blue boxes, partner names below
 s = frame("Գործընկերների հետ համագործակցություն", 10)
