@@ -10,7 +10,7 @@ from PIL import Image, ImageDraw, ImageFont
 import content as C
 
 FONT = "Sylfaen"
-NAVY = RGBColor(0x1F, 0x38, 0x64)
+NAVY = RGBColor(0x0F, 0x1E, 0x3E); GOLD = RGBColor(0xE7, 0x95, 0x01); GOLD_D = RGBColor(0xB3, 0x6F, 0x00)
 OUT = "Vahan_Մարքեթինգային_պլան.docx"
 rows = C.months()
 
@@ -33,22 +33,38 @@ def chart():
     pts = []
     for i, r in enumerate(rows):
         cx = L + step * (i + 0.5); v = r[4]
-        col = (79, 129, 189) if v >= 0 else (192, 80, 77)
+        col = (15, 30, 62) if v >= 0 else (231, 149, 1)
         d.rectangle([cx - step * 0.3, min(y(0), y(v)), cx + step * 0.3, max(y(0), y(v))], fill=col)
         d.text((cx, H - B + 30), str(r[0]), font=f, fill=(60, 60, 60), anchor="mm")
         pts.append((cx, y(r[5])))
-    d.line(pts, fill=(31, 56, 100), width=6)
-    for p in pts: d.ellipse([p[0] - 9, p[1] - 9, p[0] + 9, p[1] + 9], fill=(31, 56, 100))
-    d.text((W / 2, 40), "Ամսական և կուտակային արդյունք (մլն դր)", font=fb, fill=(31, 56, 100), anchor="mm")
+    d.line(pts, fill=(15, 30, 62), width=6)
+    for p in pts: d.ellipse([p[0] - 9, p[1] - 9, p[0] + 9, p[1] + 9], fill=(15, 30, 62))
+    d.text((W / 2, 40), "Ամսական և կուտակային արդյունք (մլն դր)", font=fb, fill=(15, 30, 62), anchor="mm")
     d.text((W / 2, H - 35), "Ամիս", font=f, fill=(60, 60, 60), anchor="mm")
     lx = W - R - 560
-    d.rectangle([lx, T, lx + 26, T + 26], fill=(79, 129, 189)); d.text((lx + 36, T + 13), "ամսական (+)", font=f, fill=(60, 60, 60), anchor="lm")
-    d.rectangle([lx, T + 40, lx + 26, T + 66], fill=(192, 80, 77)); d.text((lx + 36, T + 53), "ամսական (−)", font=f, fill=(60, 60, 60), anchor="lm")
-    d.line([(lx + 280, T + 13), (lx + 320, T + 13)], fill=(31, 56, 100), width=6); d.text((lx + 330, T + 13), "կուտակային", font=f, fill=(60, 60, 60), anchor="lm")
+    d.rectangle([lx, T, lx + 26, T + 26], fill=(15, 30, 62)); d.text((lx + 36, T + 13), "ամսական (+)", font=f, fill=(60, 60, 60), anchor="lm")
+    d.rectangle([lx, T + 40, lx + 26, T + 66], fill=(231, 149, 1)); d.text((lx + 36, T + 53), "ամսական (−)", font=f, fill=(60, 60, 60), anchor="lm")
+    d.line([(lx + 280, T + 13), (lx + 320, T + 13)], fill=(15, 30, 62), width=6); d.text((lx + 330, T + 13), "կուտակային", font=f, fill=(60, 60, 60), anchor="lm")
     im.save("cashflow.png")
 chart()
 
 # ---------- helpers ----------
+def pborder(par, side, color, sz=12, space=4):
+    el = par._p if hasattr(par, "_p") else par.element; pPr = el.get_or_add_pPr(); b = pPr.find(qn("w:pBdr"))
+    if b is None: b = OxmlElement("w:pBdr"); pPr.append(b)
+    e = OxmlElement(f"w:{side}"); e.set(qn("w:val"), "single"); e.set(qn("w:sz"), str(sz)); e.set(qn("w:space"), str(space)); e.set(qn("w:color"), color); b.append(e)
+
+def tborders(t, color="D9DEE7"):
+    tblPr = t._tbl.tblPr; bd = OxmlElement("w:tblBorders")
+    for side in ("top", "left", "bottom", "right", "insideH", "insideV"):
+        e = OxmlElement(f"w:{side}"); e.set(qn("w:val"), "single"); e.set(qn("w:sz"), "4"); e.set(qn("w:color"), color); bd.append(e)
+    tblPr.append(bd)
+
+def cborder(cell, side, color, sz=24):
+    tcPr = cell._tc.get_or_add_tcPr(); b = tcPr.find(qn("w:tcBorders"))
+    if b is None: b = OxmlElement("w:tcBorders"); tcPr.append(b)
+    e = OxmlElement(f"w:{side}"); e.set(qn("w:val"), "single"); e.set(qn("w:sz"), str(sz)); e.set(qn("w:color"), color); b.append(e)
+
 def shade(cell, hexc):
     tcPr = cell._tc.get_or_add_tcPr(); s = OxmlElement("w:shd")
     s.set(qn("w:val"), "clear"); s.set(qn("w:color"), "auto"); s.set(qn("w:fill"), hexc); tcPr.append(s)
@@ -64,6 +80,11 @@ def full_width(t, cm=16.4):
     for e in tblPr.findall(qn("w:tblW")): tblPr.remove(e)
     w = OxmlElement("w:tblW"); w.set(qn("w:w"), str(int(cm * 567))); w.set(qn("w:type"), "dxa"); tblPr.append(w)
     lay = OxmlElement("w:tblLayout"); lay.set(qn("w:type"), "fixed"); tblPr.append(lay)
+    order = ["tblStyle", "tblpPr", "tblOverlap", "bidiVisual", "tblStyleRowBandSize", "tblStyleColBandSize", "tblW", "jc", "tblCellSpacing", "tblInd", "tblBorders", "shd", "tblLayout", "tblCellMar", "tblLook"]
+    kids = list(tblPr)
+    for k in kids: tblPr.remove(k)
+    kids.sort(key=lambda e: order.index(e.tag.split("}")[1]) if e.tag.split("}")[1] in order else 99)
+    for k in kids: tblPr.append(k)
 
 def page_field(par):
     r = par.add_run()
@@ -91,6 +112,8 @@ def build(toc_pages=None):
         h.paragraph_format.space_before = Pt(12 if lvl == 1 else 10); h.paragraph_format.space_after = Pt(6)
         h.paragraph_format.keep_with_next = True
         if lvl == 1: h.paragraph_format.page_break_before = True
+        if lvl == 1: pborder(h, "bottom", "E79501", 12, 4)
+        if lvl == 2: h.font.color.rgb = GOLD_D
     sec = d.sections[0]
     sec.left_margin = Cm(3); sec.right_margin = Cm(1.5); sec.top_margin = sec.bottom_margin = Cm(2)
     sec.different_first_page_header_footer = True
@@ -103,14 +126,14 @@ def build(toc_pages=None):
         if color: r.font.color.rgb = color
         return p
     # title page
-    c("ԵՐԵՎԱՆԻ ՊԵՏԱԿԱՆ ՀԱՄԱԼՍԱՐԱՆ", 14, True)
+    c("ԵՐԵՎԱՆԻ ՊԵՏԱԿԱՆ ՀԱՄԱԼՍԱՐԱՆ", 14, True, 0, False, NAVY)
     c("Տնտեսագիտության և կառավարման ֆակուլտետ")
     c("«Մարքեթինգ» մագիստրոսական կրթական ծրագիր")
-    c("ՌԱԶՄԱՎԱՐԱԿԱՆ ՄԱՐՔԵԹԻՆԳ", 13, True, 30)
+    c("ՌԱԶՄԱՎԱՐԱԿԱՆ ՄԱՐՔԵԹԻՆԳ", 13, True, 30, False, GOLD_D)
     c("Ստարտափի մարքեթինգային պլան", 12, False, 0, True)
     p = d.add_paragraph(); p.alignment = WD_ALIGN_PARAGRAPH.CENTER; p.paragraph_format.space_before = Pt(18)
     p.add_run().add_picture("vahan_logo.png", width=Cm(4.2))
-    c(C.SUB, 13, True, 10, False, NAVY)
+    pp = c(C.SUB, 13, True, 10, False, NAVY); pborder(pp, "bottom", "E79501", 18, 8)
     p = d.add_paragraph(); p.paragraph_format.space_before = Pt(60); p.alignment = WD_ALIGN_PARAGRAPH.RIGHT
     p.add_run("Կատարեց՝ ").bold = True; p.add_run("Վարսինե Հովհաննիսյան\n")
     p.add_run("Ծրագիր՝ ").bold = True; p.add_run("«Մարքեթինգ», մագիստրատուրա, 1-ին կուրս")
@@ -136,10 +159,13 @@ def build(toc_pages=None):
         t = d.add_table(rows=1, cols=len(header)); t.style = "Table Grid"; t.alignment = WD_TABLE_ALIGNMENT.CENTER
         for i, h in enumerate(header):
             cell = t.rows[0].cells[i]; cell.text = ""; r = cell.paragraphs[0].add_run(h); r.bold = True; r.font.size = Pt(10.5)
-            shade(cell, hc)
+            r.font.color.rgb = RGBColor(0xFF, 0xFF, 0xFF)
+            shade(cell, "E79501" if hc == "FBE9C9" else "0F1E3E")
         rep_header(t.rows[0]); no_split(t.rows[0])
-        for row in data:
+        for ri, row in enumerate(data):
             cells = t.add_row().cells; no_split(t.rows[-1])
+            if ri % 2 == 1:
+                for cc in cells: shade(cc, "F6F7FA")
             last = row[0] in ("Ընդամենը",)
             for i, v in enumerate(row):
                 cells[i].text = ""
@@ -148,7 +174,7 @@ def build(toc_pages=None):
                     par = cells[i].paragraphs[0] if k == 0 else cells[i].add_paragraph()
                     par.paragraph_format.line_spacing = 1.15; par.paragraph_format.space_after = Pt(1)
                     rr = par.add_run(ln); rr.font.size = Pt(10.5); rr.bold = last
-        t.autofit = False
+        t.autofit = False; tborders(t)
         tot = sum(widths); widths = [w * 16.4 / tot for w in widths]
         for i, w in enumerate(widths): t.columns[i].width = Cm(w)
         for row in t.rows:
@@ -200,7 +226,7 @@ def build(toc_pages=None):
                 cap = d.add_paragraph("Գծապատկեր 1. Ամսական արդյունքը և կուտակային արդյունքը առաջին տարում (մլն դր)")
                 cap.alignment = WD_ALIGN_PARAGRAPH.CENTER; cap.runs[0].italic = True; cap.runs[0].font.size = Pt(10)
             elif b[0] == "note":
-                t = d.add_table(rows=1, cols=1); t.autofit = False; t.columns[0].width = Cm(16.4); cell = t.rows[0].cells[0]; cell.width = Cm(16.4); full_width(t); shade(cell, "F2F3F5")
+                t = d.add_table(rows=1, cols=1); t.autofit = False; t.columns[0].width = Cm(16.4); cell = t.rows[0].cells[0]; cell.width = Cm(16.4); full_width(t); shade(cell, "F3F5F9"); cborder(cell, "left", "E79501", 36)
                 cell.text = ""; r = cell.paragraphs[0].add_run(b[1]); r.italic = True
                 cell.paragraphs[0].alignment = WD_ALIGN_PARAGRAPH.JUSTIFY
                 d.add_paragraph()
