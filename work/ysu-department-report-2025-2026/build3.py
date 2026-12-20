@@ -26,6 +26,11 @@ BLANK = prs.slide_layouts[6]
 TOTAL = 12
 
 
+import re as _re
+def nb(t):
+    return _re.sub(r'(?<![Ա-Ֆա-ֆ])([Ա-Ֆ])[․.] ', lambda m: m.group(1) + '․\u00a0', t)
+
+
 def txt(slide, x, y, w, h, text, size=16, bold=False, color=NAVY, align=PP_ALIGN.LEFT, anchor=MSO_ANCHOR.TOP):
     tb = slide.shapes.add_textbox(x, y, w, h)
     tf = tb.text_frame
@@ -37,7 +42,7 @@ def txt(slide, x, y, w, h, text, size=16, bold=False, color=NAVY, align=PP_ALIGN
         p = tf.paragraphs[0] if i == 0 else tf.add_paragraph()
         p.alignment = align
         r = p.add_run()
-        r.text = line
+        r.text = nb(line)
         r.font.size = Pt(size)
         r.font.bold = bold
         r.font.name = FONT
@@ -72,7 +77,7 @@ def box_text(s, lines, size=15, color=RGBColor(255, 255, 255), bold_first=False,
         if i > 0:
             p.space_before = Pt(4)
         r = p.add_run()
-        r.text = line
+        r.text = nb(line)
         r.font.size = Pt(size if not (bold_first and i == 0) else size + 1)
         r.font.bold = bold_first and i == 0
         r.font.name = FONT
