@@ -1,0 +1,39 @@
+name: Windows PDF (real Sylfaen)
+on:
+  push:
+    branches: [claude/modest-goldberg-qcrifl]
+    paths: ['work/ysu-department-report-2025-2026/winpdf/request.txt']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  convert:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check Sylfaen
+        shell: pwsh
+        run: Test-Path C:\Windows\Fonts\sylfaen.ttf
+      - name: Install LibreOffice
+        shell: pwsh
+        run: choco install libreoffice-fresh -y --no-progress
+      - name: Convert to PDF
+        shell: pwsh
+        run: |
+          $src = "work/ysu-department-report-2025-2026/Վերջնական"
+          $out = "work/ysu-department-report-2025-2026/winpdf/out"
+          New-Item -ItemType Directory -Force -Path $out | Out-Null
+          $so = "C:\Program Files\LibreOffice\program\soffice.exe"
+          Get-ChildItem $src -File | Where-Object { $_.Extension -in ".pptx", ".docx" } | ForEach-Object {
+            & $so --headless --convert-to pdf --outdir $out $_.FullName | Out-Null
+          }
+          Get-ChildItem $out
+      - name: Commit PDFs
+        shell: pwsh
+        run: |
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git add work/ysu-department-report-2025-2026/winpdf/out
+          git commit -m "Windows PDFs with real Sylfaen"
+          git pull --rebase origin claude/modest-goldberg-qcrifl
+          git push origin HEAD:claude/modest-goldberg-qcrifl
