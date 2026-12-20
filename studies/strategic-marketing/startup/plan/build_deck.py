@@ -14,7 +14,7 @@ CARD = RGBColor(0xF3, 0xF5, 0xF9); ZEBRA = RGBColor(0xF6, 0xF7, 0xFA)
 FONT = "Sylfaen"
 p = Presentation(); p.slide_width = Inches(13.333); p.slide_height = Inches(7.5)
 BL = p.slide_layouts[6]
-TOTAL = 25
+TOTAL = 26
 n = [0]
 
 def bg(s, col=BG):
@@ -80,7 +80,7 @@ s = p.slides.add_slide(BL); bg(s, WHITE)
 s.shapes.add_picture("vahan_logo.png", Inches(1.0), Inches(0.9), height=Inches(4.4))
 bar = s.shapes.add_shape(MSO_SHAPE.RECTANGLE, Inches(5.0), Inches(1.25), Inches(0.08), Inches(3.7)); bar.fill.solid(); bar.fill.fore_color.rgb = GOLD; bar.line.fill.background()
 txt(s, 5.45, 1.15, 7.4, 1.7, "Ձայնը նրանն է։\nԲայց դա նա՞ է։", 40, True, NAVY)
-txt(s, 5.45, 3.2, 7.2, 1.6, "Vahan-ի մարքեթինգային պլանը. ընտանիքը AI կեղծ ձայներից և կեղծ «բանկի» զանգերից պաշտպանող ծառայություն", 18, False, GREY)
+txt(s, 5.45, 3.2, 7.2, 1.6, "Vahan-ի մարքեթինգային պլանը. ընտանիքը AI կեղծ ձայներից, WhatsApp-ի և Telegram-ի կեղծ հաղորդագրություններից և կեղծ «բանկի» զանգերից պաշտպանող ծառայություն", 18, False, GREY)
 band = s.shapes.add_shape(MSO_SHAPE.RECTANGLE, 0, Inches(6.0), p.slide_width, Inches(1.5)); band.fill.solid(); band.fill.fore_color.rgb = NAVY; band.line.fill.background()
 txt(s, 1.0, 6.25, 8, 1.0, "Վարսինե Հովհաննիսյան · «Մարքեթինգ», մագիստրատուրա\nՌազմավարական մարքեթինգ · ԵՊՀ, 2026", 14, False, WHITE)
 txt(s, 9.0, 6.45, 3.4, 0.6, "Ստուգիր այլ ուղիով", 16, True, GOLD, PP_ALIGN.RIGHT)
@@ -126,6 +126,19 @@ items = [("Գաղտնի հարց", "Պատասխանը գիտի միայն իս�
 for i, (h, b) in enumerate(items):
     card(s, 0.6 + (i % 3) * 4.1, 1.55 + (i // 3) * 2.3, 3.8, 2.05, h, b, 18, 14)
 txt(s, 0.6, 6.25, 12, 0.6, "Vahan-ը չի լսում և չի ձայնագրում զանգերը, չի կարդում նամակագրությունը, չի պահում բանկային գաղտնաբառեր։", 14, True, NAVY)
+
+# 4b messengers
+s = frame("Պաշտպանություն WhatsApp-ում և Telegram-ում")
+for i, (h, b) in enumerate([("Կեղծ հաշիվ", "Հարազատի նկարով. «Մամ, սա իմ նոր համարն է…»։ Vahan-ը համեմատում է պահված համարի հետ"),
+                            ("Կեղծ հղում", "«Շահել եք նվեր», «Քարտը արգելափակված է»։ Vahan-ը ստուգում է կայքը"),
+                            ("Կեղծ սքրին", "«Անդորրագիր», «նամակ բանկից»։ Vahan-ը ցույց է տալիս կեղծիքի նշանները"),
+                            ("Շտապեցնող տեքստ", "«Հիմա ուղարկիր», «ոչ մեկին մի ասա»։ Vahan-ը ասում է՝ կանգ առ")]):
+    card(s, 0.6 + i * 3.05, 1.5, 2.85, 2.55, h, b, 15, 12)
+box(s, 0.6, 4.25, 12.1, 1.85, NAVY)
+txt(s, 0.9, 4.32, 4.0, 0.5, "Ինչպես ստուգել", 16, True, GOLD)
+txt(s, 0.9, 4.75, 11.6, 1.3, "1. WhatsApp-ում կամ Telegram-ում սեղմել «Կիսվել» (Share) և ընտրել Vahan-ը\n2. Փոխանցել (Forward) հաղորդագրությունը Vahan-ի Telegram բոտին\n3. Սքրին անել կամ պատճենել հղումը և տեղադրել Vahan-ում", 13, False, WHITE)
+txt(s, 0.6, 6.15, 12.1, 0.5, "Vahan-ը ինքը չի կարդում նամակագրությունը. ստուգում է միայն այն, ինչ մարդն է ուղարկում։", 13, True, NAVY)
+src(s, "կեղծ WhatsApp/Viber հաշիվներով ~1.07 մլրդ դր 59 մարդուց [3] դատախազություն 2026 · կեղծ հաղորդագրություններ [7] Armbanks 2026")
 
 # ---- interface section ----
 SCR = [
