@@ -166,11 +166,21 @@ txt(s, Inches(1), Inches(2.8), W - Inches(2), Inches(3.8),
 
 
 
-def bars(s, x, y, w, h, title, cats, prev, cur, label_size=11):
+def bars(s, x, y, w, h, title, cats, prev, cur, label_size=11, legend=True):
     """Bar chart drawn with ordinary shapes: shows in every viewer (phone, PDF, Google Slides)."""
     txt(s, x, y, w, Inches(0.45), title, size=14, bold=True, align=PP_ALIGN.CENTER)
-    top = y + Inches(0.75)
-    base = y + h - Inches(1.05)
+    # year legend on top, large and clear
+    ly = y + Inches(0.45)
+    items = ((PREV, OLDC), (CUR, NAVY))
+    iw = min(w / 2, Inches(2.6))
+    lx0 = x + (w - 2 * iw) / 2
+    for k, (name, col) in enumerate(items if legend else ()):
+        lx = int(lx0 + k * iw)
+        sq = s.shapes.add_shape(MSO_SHAPE.RECTANGLE, lx, ly + Inches(0.07), Inches(0.26), Inches(0.26))
+        sq.fill.solid(); sq.fill.fore_color.rgb = col; sq.line.fill.background()
+        txt(s, lx + Inches(0.3), ly, int(iw) - Inches(0.3), Inches(0.4), name, size=14, bold=True, color=NAVY)
+    top = y + (Inches(1.35) if legend else Inches(0.9))
+    base = y + h - Inches(0.6)
     area = base - top
     mx = max(list(prev) + list(cur)) or 1
     gw = w / len(cats)
@@ -188,12 +198,15 @@ def bars(s, x, y, w, h, title, cats, prev, cur, label_size=11):
         txt(s, int(gx - gw / 2), base + Inches(0.05), int(gw), Inches(0.55), c, size=label_size, color=GREY, align=PP_ALIGN.CENTER)
     ln = s.shapes.add_shape(MSO_SHAPE.RECTANGLE, x, base, w, Emu(int(Pt(1))))
     ln.fill.solid(); ln.fill.fore_color.rgb = RGBColor(0xBF, 0xBF, 0xBF); ln.line.fill.background()
-    ly = y + h - Inches(0.4)
-    lx = x + w / 2 - Inches(2.0)
+
+
+def legend_row(s, y):
+    iw = Inches(3.2); lx0 = (W - 2 * iw) / 2
     for k, (name, col) in enumerate(((PREV, OLDC), (CUR, NAVY))):
-        sq = s.shapes.add_shape(MSO_SHAPE.RECTANGLE, int(lx + k * Inches(2.05)), ly + Inches(0.08), Inches(0.16), Inches(0.16))
+        lx = int(lx0 + k * iw)
+        sq = s.shapes.add_shape(MSO_SHAPE.RECTANGLE, lx, y + Inches(0.06), Inches(0.3), Inches(0.3))
         sq.fill.solid(); sq.fill.fore_color.rgb = col; sq.line.fill.background()
-        txt(s, int(lx + k * Inches(2.05) + Inches(0.2)), ly, Inches(1.8), Inches(0.32), name, size=10, color=GREY)
+        txt(s, lx + Inches(0.38), y, iw - Inches(0.4), Inches(0.45), name, size=16, bold=True, color=NAVY)
 
 
 # 2. Orientation
@@ -276,9 +289,10 @@ txt(s, X0, Y0, CW, Inches(0.5),
     "2025-2026 ուստարում՝ 14 հիմնական, 8 համատեղությամբ և 26 ժամավճարային հիմունքներով դասախոս",
     size=16, color=GREY, align=PP_ALIGN.CENTER)
 cw3 = (CW - Inches(0.4)) / 3
-bars(s, X0, Inches(2.2), cw3, Inches(4.7), "Ըստ պաշտոնի", ["դասախոս", "ասիստենտ", "դոցենտ", "պրոֆեսոր"], (4, 12, 19, 7), (16, 12, 15, 5))
-bars(s, X0 + cw3 + Inches(0.2), Inches(2.2), cw3, Inches(4.7), "Ըստ աշխատանքային պայմանագրի", ["հիմնական", "ժամավճարով", "համատեղու­թյամբ"], (16, 17, 9), (14, 26, 8))
-bars(s, X0 + 2 * (cw3 + Inches(0.2)), Inches(2.2), cw3, Inches(4.7), "Ըստ գիտական աստիճանի", ["թեկնածու", "դոկտոր"], (32, 5), (27, 4))
+legend_row(s, Inches(2.1))
+bars(s, X0, Inches(2.65), cw3, Inches(4.25), "Ըստ պաշտոնի", ["դասախոս", "ասիստենտ", "դոցենտ", "պրոֆեսոր"], (4, 12, 19, 7), (16, 12, 15, 5), legend=False)
+bars(s, X0 + cw3 + Inches(0.2), Inches(2.65), cw3, Inches(4.25), "Ըստ աշխատանքային պայմանագրի", ["հիմնական", "ժամավճարով", "համատեղու­թյամբ"], (16, 17, 9), (14, 26, 8), legend=False)
+bars(s, X0 + 2 * (cw3 + Inches(0.2)), Inches(2.65), cw3, Inches(4.25), "Ըստ գիտական աստիճանի", ["թեկնածու", "դոկտոր"], (32, 5), (27, 4), legend=False)
 
 # 7. Gender and age
 s = frame("Պրոֆեսորադասախոսական կազմն ըստ սեռատարիքային խմբերի", 7)
