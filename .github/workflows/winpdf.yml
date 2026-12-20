@@ -27,13 +27,19 @@ jobs:
           Get-ChildItem $src -File | Where-Object { $_.Extension -in ".pptx", ".docx" } | ForEach-Object {
             & $so --headless --convert-to pdf --outdir $out $_.FullName | Out-Null
           }
+          $v = "studies/strategic-marketing/startup/plan"
+          New-Item -ItemType Directory -Force -Path "$v/winpdf" | Out-Null
+          Get-ChildItem $v -File | Where-Object { $_.Name -like "Vahan_*" -and $_.Extension -in ".pptx", ".docx" } | ForEach-Object {
+            & $so --headless --convert-to pdf --outdir "$v/winpdf" $_.FullName | Out-Null
+          }
+          Get-ChildItem "$v/winpdf"
           Get-ChildItem $out
       - name: Commit PDFs
         shell: pwsh
         run: |
           git config user.name "github-actions"
           git config user.email "github-actions@users.noreply.github.com"
-          git add work/ysu-department-report-2025-2026/winpdf/out
+          git add work/ysu-department-report-2025-2026/winpdf/out studies/strategic-marketing/startup/plan/winpdf
           git commit -m "Windows PDFs with real Sylfaen"
           git pull --rebase origin claude/modest-goldberg-qcrifl
           git push origin HEAD:claude/modest-goldberg-qcrifl
