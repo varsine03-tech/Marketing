@@ -23,7 +23,7 @@ prs.slide_width = Inches(13.333)
 prs.slide_height = Inches(7.5)
 W, H = prs.slide_width, prs.slide_height
 BLANK = prs.slide_layouts[6]
-TOTAL = 10
+TOTAL = 12
 
 
 def txt(slide, x, y, w, h, text, size=16, bold=False, color=NAVY, align=PP_ALIGN.LEFT, anchor=MSO_ANCHOR.TOP):
@@ -216,8 +216,27 @@ items = [
 ]
 label_rows(s, items, Y0 - Inches(0.05), Inches(0.68), Inches(0.1))
 
+# 5. Third level of education (report section 4)
+s = frame("Կրթության երրորդ աստիճան", 5)
+txt(s, X0, Y0, CW, Inches(0.5), "Ը.00.02 «Տնտեսության, նրա ոլորտների տնտեսագիտություն և կառավարում» մասնագիտություն",
+    size=16, color=GREY, align=PP_ALIGN.CENTER)
+txt(s, X0, Inches(2.2), CW, Inches(0.4), "2025-2026 ուստարում ընդունվել են", size=17, bold=True, align=PP_ALIGN.CENTER)
+sw = Inches(3.3)
+sx0 = (W - 3 * sw - Inches(0.6)) / 2
+for i, (n, l1, l2) in enumerate([("4", "առկա ուսուցման ասպիրանտ", "(որից 2-ը՝ օտարերկրյա)"), ("3", "հեռակա ուսուցման ասպիրանտ", ""), ("3", "հայցորդ", "")]):
+    x = sx0 + i * (sw + Inches(0.3))
+    box(s, x, Inches(2.7), sw, Inches(1.6), fill=PALE, line=LIGHT)
+    txt(s, x, Inches(2.75), sw, Inches(0.8), n, size=40, bold=True, color=BLUE, align=PP_ALIGN.CENTER)
+    txt(s, x, Inches(3.5), sw, Inches(0.8), [l1] + ([l2] if l2 else []), size=13, color=GREY, align=PP_ALIGN.CENTER)
+txt(s, X0, Inches(4.55), CW, Inches(0.5),
+    "Հաշվետու ժամանակահատվածում՝ 7 առկա և 3 հեռակա ուսուցման ասպիրանտ, 6 հայցորդ", size=16, align=PP_ALIGN.CENTER)
+b = box(s, X0 + Inches(0.6), Inches(5.15), CW - Inches(1.2), Inches(1.6), fill=NAVY)
+box_text(b, ["Պաշտպանվել է 4 թեկնածուական ատենախոսություն",
+             "Տ․ Գաբրիելյան, Ք․ Նիկողոսյան, Ա․ Մարտիրոսյան (գիտ․ ղեկ․՝ պրոֆ․ Հ․ Սարգսյան), Ս․ Թևոսյան (գիտ․ ղեկ․՝ պրոֆ․ Ա․ Մարկոսյան)"],
+         size=15, bold_first=True, align=PP_ALIGN.CENTER)
+
 # 5. Academic staff — renewed charts
-s = frame("Կառավարման և գործարարության ամբիոնի ակադեմիական համակազմի նկարագիր", 5)
+s = frame("Կառավարման և գործարարության ամբիոնի ակադեմիական համակազմի նկարագիր", 6)
 txt(s, X0, Y0, CW, Inches(0.5),
     "2025-2026 ուստարում՝ 14 հիմնական, 8 համատեղությամբ և 26 ժամավճարային հիմունքներով դասախոս",
     size=16, color=GREY, align=PP_ALIGN.CENTER)
@@ -230,7 +249,7 @@ chart(s, X0 + 2 * (cw3 + Inches(0.2)), Inches(2.2), cw3, Inches(4.7), "Ըստ գ
       ["թեկնածու", "դոկտոր"], [(PREV, (32, 5)), (CUR, (27, 4))])
 
 # 6. Gender and age
-s = frame("Պրոֆեսորադասախոսական կազմն ըստ սեռատարիքային խմբերի", 6)
+s = frame("Պրոֆեսորադասախոսական կազմն ըստ սեռատարիքային խմբերի", 7)
 cw2 = (CW - Inches(0.3)) / 2
 chart(s, X0, Inches(1.7), cw2, Inches(4.6), "Ըստ տարիքային խմբի",
       ["մինչև 35 տարեկան", "36-63 տարեկան", "64 և ավել տարեկան"], [(PREV, (3, 29, 10)), (CUR, (12, 27, 9))])
@@ -240,7 +259,7 @@ txt(s, X0, Inches(6.4), CW, Inches(0.5), "Տղամարդ՝ 21, կին՝ 27 · մ
     size=15, bold=True, color=BLUE, align=PP_ALIGN.CENTER)
 
 # 7. Scientific activity
-s = frame("Կառավարման և գործարարության ամբիոնի գիտական գործունեություն", 7)
+s = frame("Կառավարման և գործարարության ամբիոնի գիտական գործունեություն", 8)
 chart(s, X0, Inches(1.7), Inches(7.6), Inches(5.1), "Պրոֆեսորադասախոսական կազմի հրատարակությունների քանակ",
       ["հոդվածներ", "ազդեցության գործակցով", "մենագրություն", "դասագիրք", "ձեռնարկ", "դրամ․ հայտեր", "ստացված դրամ․"],
       [(PREV, (30, 4, 0, 1, 1, 6, 5)), (CUR, (47, 26, 1, 1, 1, 5, 1))])
@@ -256,7 +275,7 @@ for i, (n, l) in enumerate(kpis):
     txt(s, kx + Inches(1.85), y, kw - Inches(1.95), Inches(1.12), l, size=12, color=GREY, anchor=MSO_ANCHOR.MIDDLE)
 
 # 8. Research — the original two directions, filled from the report
-s = frame("Գիտահետազոտական գործունեություն և մասնակցություն ֆինանսավորվող նախագծերին", 8)
+s = frame("Գիտահետազոտական գործունեություն և մասնակցություն ֆինանսավորվող նախագծերին", 9)
 colw = (CW - Inches(0.4)) / 2
 box_text(box(s, X0, Y0, colw, Inches(0.6), fill=NAVY), ["Միջազգային գիտաժողովներ"], size=17, align=PP_ALIGN.CENTER)
 box_text(box(s, X0 + colw + Inches(0.4), Y0, colw, Inches(0.6), fill=NAVY),
@@ -287,7 +306,7 @@ box_text(box(s, xr, Y0 + Inches(0.75) + 2 * Inches(1.55), colw, Inches(1.35), fi
          ["11 մասնակցություն միջազգային գիտաժողովներին և ակադեմիական միջոցառումներին"], size=16, align=PP_ALIGN.CENTER)
 
 # 9. Partners — the original four lines + new partners from the report
-s = frame("Գործընկերների հետ համագործակցություն", 9)
+s = frame("Գործընկերների հետ համագործակցություն", 10)
 items = [
     ("Վարպետության դասերի կազմակերպում", "Պետական և մասնավոր հատվածի ղեկավարների, ստորաբաժանումների ղեկավարների և բիզնեսի հիմնադիրների մասնակցությամբ՝ ավարտական կուրսի և մագիստրատուրայի ուսանողների համար"),
     ("Արտալսարանային դասերի կազմակերպում", "Այցեր կազմակերպություններ, ծանոթություն գործունեությանը և հանդիպում-քննարկումներ ոլորտային մասնագետների հետ"),
@@ -297,8 +316,14 @@ items = [
 ]
 label_rows(s, items, Y0 + Inches(0.1), Inches(0.85), Inches(0.15), size=14)
 
+# 11. Infrastructure (report section 8)
+s = frame("Ենթակառուցվածքներ և պայմաններ", 11)
+b = box(s, Inches(1.5), Inches(2.6), W - Inches(3), Inches(2.4), fill=PALE, line=LIGHT)
+box_text(b, ["Ամբիոնում առկա են տեխնիկական և գույքային պայմանների բարելավման որոշակի խնդիրներ, որոնց առկայությունն առավել նպաստավոր պայմաններ կստեղծի պրոֆեսորադասախոսական կազմի աշխատանքի համար"],
+         size=20, color=NAVY, align=PP_ALIGN.CENTER)
+
 # 10. Next steps — from the report
-s = frame("Հետագա անելիքներ", 10)
+s = frame("Հետագա անելիքներ", 12)
 steps = [
     "«Կառավարում» բակալավրի, «Գործարար վարչարարություն (կառավարում)» և «Շուկայագիտություն (մարքեթինգ)» մագիստրոսի կրթական ծրագրերի միջազգային հավատարմագրման գործընթացի բարեհաջող ավարտ",
     "2027/2028 ուսումնական տարում «Կանաչ տնտեսություն և կառավարում» մագիստրոսի կրթական ծրագրի ընդունելության կազմակերպում և համալրում",
