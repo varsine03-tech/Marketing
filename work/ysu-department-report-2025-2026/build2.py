@@ -126,10 +126,14 @@ def chart(slide, x, y, w, h, title, cats, series, colors=(OLDC, NAVY), legend=Tr
     plot.overlap = -10
     plot.has_data_labels = True
     dl = plot.data_labels
-    dl.font.size = Pt(12); dl.font.bold = True; dl.font.name = FONT
+    dl.font.size = Pt(14); dl.font.bold = True; dl.font.name = FONT; dl.show_value = True
     dl.position = XL_LABEL_POSITION.OUTSIDE_END
     for i, s in enumerate(plot.series):
         s.format.fill.solid(); s.format.fill.fore_color.rgb = colors[i % len(colors)]
+        sdl = s.data_labels
+        sdl.show_value = True; sdl.position = XL_LABEL_POSITION.OUTSIDE_END
+        sdl.font.size = Pt(14); sdl.font.bold = True; sdl.font.name = FONT
+        sdl.font.color.rgb = NAVY
     return ch
 
 
@@ -165,11 +169,11 @@ s = frame("Դիմորդների մասնագիտական կողմնորոշու�
 txt(s, X0, Y0, CW, Inches(0.5), "Աշխատանքներն իրականացվել են 3 ուղղությամբ", size=18, color=GREY, align=PP_ALIGN.CENTER)
 cards = [
     ("1", "Դիմորդների այցելություններ ԵՊՀ տնտեսագիտության և կառավարման ֆակուլտետ",
-     ["Հանդիպումներին մասնակցել են ամբիոնի վարիչ Ա․ Հակոբջանյանը, դեկանի տեղակալ Վ․ Ալեքսանյանը, ԿԾ ղեկավար Ն․ Խաչատրյանը և ասիստենտ Ա․ Մկրտչյանը"]),
+     ["Հանդիպումներին մասնակցել են ամբիոնի վարիչ Ա․ Հակոբջանյանը, գրասենյակի ղեկավար–դեկանի տեղակալ Վ․ Ալեքսանյանը, ԿԾ ղեկավար Ն․ Խաչատրյանը և ասիստենտ Ա․ Մկրտչյանը"]),
     ("2", "Պրոֆեսորադասախոսական անձնակազմի այցելություններ դպրոցներ",
      ["Երևանի թիվ 2 ավագ դպրոց", "«Կառավարում» ԿԾ ղեկավար, դոցենտ Ն․ Խաչատրյան"]),
     ("3", "«ԵՊՀ Տնտեսագիտական դպրոց» ծրագիր",
-     ["Ակտիվ մասնակցություն՝", "3 դոցենտ · 3 ասիստենտ", "3 ասպիրանտ · 1 մագիստրանտ"]),
+     ["Դոցենտներ՝ Ն․ Խաչատրյան, Հ․ Երիցյան, Կ․ Ասրյան", "Ասիստենտներ՝ Ա․ Մկրտչյան, Հ․ Այվազյան, Ն․ Սահակյան", "Ասպիրանտներ՝ Ս․ Սարգսյան, Ա․ Գևորգյան, Գ․ Մինասյան", "Մագիստրանտ՝ Լ․ Խաչատրյան"]),
 ]
 cw = (CW - Inches(0.6)) / 3
 for i, (num, head, body) in enumerate(cards):
@@ -180,7 +184,8 @@ for i, (num, head, body) in enumerate(cards):
     box_text(c, [num], size=22, align=PP_ALIGN.CENTER)
     c.text_frame.margin_left = c.text_frame.margin_right = 0
     txt(s, x + Inches(0.3), Inches(3.45), cw - Inches(0.6), Inches(1.6), head, size=15, bold=True)
-    txt(s, x + Inches(0.3), Inches(5.1), cw - Inches(0.6), Inches(1.55), body, size=13, color=GREY)
+    by = Inches(4.4)
+    txt(s, x + Inches(0.3), by, cw - Inches(0.6), Inches(6.65) - by, body, size=13, color=GREY)
 
 # 3. Programs — same tree + the report's facts
 s = frame("Կրթական ծրագրեր", 3)
@@ -207,14 +212,13 @@ for i, (h, b) in enumerate(pts):
 s = frame("Ուսանողների հաջողություններ", 4)
 items = [
     ("Միջազգային շարժունության ծրագրեր", "Erasmus+. 3 ուսանողուհի մեկ կիսամյակ սովորել են Ludwigshafen University of Business and Society համալսարանում (Գերմանիա)"),
-    ("CaseKey Academy բիզնես խնդիրների լուծման մրցույթներ", "3-րդ մասնակցություն, 2 թիմ, որից մեկը՝ եզրափակչում, 16 ուսանող։ Ասիստենտ Ա․ Մկրտչյանը ճանաչվել է ամենանվիրված քոուչ"),
+    ("CaseKey բիզնես ակադեմիա և բիզնես խնդիրների լուծման մրցույթ", "6 ամիս ուսուցում ակադեմիայում, 3-րդ մասնակցություն մրցույթին, 2 թիմ, 16 ուսանող, թիմերից մեկը՝ եզրափակչում։ Ա․ Մկրտչյան՝ ամենանվիրված քոուչ"),
     ("Գիտական հոդվածների հրատարակում", "«Գործարար վարչարարություն (կառավարում)» ԿԾ 3 մագիստրանտի համահեղինակությամբ տպագրվել է գիտական հոդված"),
     ("Միջազգային գիտաժողովների մասնակցություն", "Զ․ Ղազարյան՝ զեկույց ՌՀՀ XXII միջազգային ուսանողական գիտաժողովում, պատվոգիր"),
     ("Սերտիֆիկացված դասընթացների մասնակցություն", ""),
-    ("Կրթության երրորդ աստիճան", "Ընդունվել են 4 առկա (2-ը՝ օտարերկրյա) և 3 հեռակա ասպիրանտ, ձևակերպվել է 3 հայցորդ։ Պաշտպանվել է 4 թեկնածուական ատենախոսություն"),
     ("ԵՊՀ անվանական կրթաթոշակ", "«Կառավարում» ԿԾ 3-րդ կուրսի 2 ուսանող՝ բարձր առաջադիմության և ակտիվության համար"),
 ]
-label_rows(s, items, Y0 - Inches(0.05), Inches(0.68), Inches(0.1))
+label_rows(s, items, Y0 - Inches(0.05), Inches(0.8), Inches(0.12))
 
 # 5. Third level of education (report section 4)
 s = frame("Կրթության երրորդ աստիճան", 5)
