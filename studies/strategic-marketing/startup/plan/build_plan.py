@@ -128,9 +128,9 @@ def build(toc_pages=None):
     for lvl, h in toc:
         p = d.add_paragraph(); pf = p.paragraph_format
         pf.tab_stops.add_tab_stop(Cm(16.5), WD_TAB_ALIGNMENT.RIGHT, WD_TAB_LEADER.DOTS)
-        pf.left_indent = Cm(0 if lvl == 1 else 0.8); pf.space_after = Pt(0)
-        run = p.add_run(h); run.bold = (lvl == 1)
-        p.add_run("\t" + str((toc_pages or {}).get(h, "")))
+        pf.left_indent = Cm(0 if lvl == 1 else 0.8); pf.space_after = Pt(0); pf.line_spacing = 1.15
+        run = p.add_run(h); run.bold = (lvl == 1); run.font.size = Pt(11)
+        r2 = p.add_run("\t" + str((toc_pages or {}).get(h, ""))); r2.font.size = Pt(11)
 
     def table(header, data, widths, hc):
         t = d.add_table(rows=1, cols=len(header)); t.style = "Table Grid"; t.alignment = WD_TABLE_ALIGNMENT.CENTER
@@ -170,7 +170,7 @@ def build(toc_pages=None):
                     table(["Ամիս", "Վճարողներ", "Եկամուտ", "Ծախսեր", "Զուտ հոսք", "Կուտակային"], data, [2, 2.6, 2.8, 2.8, 2.8, 3], "DCE6F2")
                 elif b == "__CASHSUMMARY__":
                     tot_rev = sum(r[2] for r in rows); tot_cost = sum(r[3] for r in rows)
-                    para(f"Աղյուսակը հազար դրամով է։ 1-ին տարում եկամուտը կազմում է մոտ {tot_rev/1000:.1f} մլն դր, ծախսերը՝ {tot_cost/1000:.1f} մլն դր, իսկ զուտ դրամական հոսքը՝ {(tot_rev-tot_cost)/1000:.1f} մլն դր։ Առաջին տարին բնականաբար վնասով է, քանի որ ծախսվում է մեկնարկի և ճանաչելիության վրա։ Այդ պատճառով անհրաժեշտ է մոտ 15 մլն դր սկզբնական ֆինանսավորում (դրամաշնորհ, ստարտափների աջակցության ծրագիր կամ անհատ ներդրող)։ 2-րդ տարում՝ 4,000 վճարողով և 3 բանկով, եկամուտը կանխատեսվում է մոտ 56 մլն դր, ծախսերը՝ մոտ 43 մլն դր, և ծառայությունը դառնում է շահութաբեր։")
+                    para(f"Աղյուսակը հազար դրամով է։ 1-ին տարին վնասով է. ամեն ամիս ծախսը գերազանցում է եկամտին, որովհետև թիմը և մարքեթինգը աշխատում են ապագա աճի համար։ 10-րդ ամսին բանկի փորձնական ծրագիրը կրճատում է վնասը։ 2-րդ տարում միջինը 2,500 վճարող ընտանիքով և 3 բանկով Vahan-ը դառնում է շահութաբեր.")
                 elif b == "__BREAKEVEN__":
                     contrib = C.ARPU * 0.85 - 100
                     fixed = C.FIXED * 1000 + 500000
@@ -221,7 +221,7 @@ heads.append("Օգտագործված աղբյուրներ")
 tp = {}
 for h in heads:
     for i, pg in enumerate(pages[2:], 3):
-        if any(line.strip().startswith(h) for line in pg.splitlines()):
+        if any(line.strip().startswith(h) and '...' not in line for line in pg.splitlines()):
             tp[h] = i; break
 build(tp)
 print(len(pages) - 1, "pages;", tp)
