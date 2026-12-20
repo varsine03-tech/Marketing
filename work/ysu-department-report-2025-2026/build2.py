@@ -16,7 +16,7 @@ OLDC = RGBColor(0xA9, 0xC1, 0xE0)
 FONT = "Sylfaen"
 LG = "lg/"
 YSU = LG + "ysu_logo_final.png"
-FAC = LG + "image2.jpeg"
+FAC = LG + "faculty_logo_clean.png"
 
 prs = Presentation()
 prs.slide_width = Inches(13.333)
