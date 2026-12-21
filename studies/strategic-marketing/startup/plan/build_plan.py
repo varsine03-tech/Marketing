@@ -255,5 +255,6 @@ for h in heads:
     for i, pg in enumerate(pages[2:], 3):
         if any(line.strip().startswith(h) and '...' not in line for line in pg.splitlines()):
             tp[h] = i; break
+if os.environ.get("TOC_JSON"): tp = json.load(open(os.environ["TOC_JSON"], encoding="utf-8"))  # page numbers from the Windows/Sylfaen PDF
 build(tp)
 print(len(pages) - 1, "pages;", tp)
