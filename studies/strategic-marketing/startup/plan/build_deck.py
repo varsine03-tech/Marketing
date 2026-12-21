@@ -82,7 +82,7 @@ bar = s.shapes.add_shape(MSO_SHAPE.RECTANGLE, Inches(5.0), Inches(1.25), Inches(
 txt(s, 5.45, 1.15, 7.4, 1.7, "Ձայնը նրանն է։\nԲայց դա նա՞ է։", 40, True, NAVY)
 txt(s, 5.45, 3.2, 7.2, 1.6, "Vahan-ի մարքեթինգային պլանը. ընտանիքը AI կեղծ ձայներից, WhatsApp-ի և Telegram-ի կեղծ հաղորդագրություններից և կեղծ «բանկի» զանգերից պաշտպանող ծառայություն", 18, False, GREY)
 band = s.shapes.add_shape(MSO_SHAPE.RECTANGLE, 0, Inches(6.0), p.slide_width, Inches(1.5)); band.fill.solid(); band.fill.fore_color.rgb = NAVY; band.line.fill.background()
-txt(s, 1.0, 6.25, 8, 1.0, "Վարսինե Հովհաննիսյան · «Մարքեթինգ», մագիստրատուրա\nՌազմավարական մարքեթինգ · ԵՊՀ, 2026", 14, False, WHITE)
+txt(s, 1.0, 6.25, 8, 1.0, "Ուսանող՝ Վարսինե Հովհաննիսյան · «Մարքեթինգ», մագիստրատուրա\nՌազմավարական մարքեթինգ · ԵՊՀ, 2026", 14, False, WHITE)
 txt(s, 9.0, 6.45, 3.4, 0.6, "Ստուգիր այլ ուղիով", 16, True, GOLD, PP_ALIGN.RIGHT)
 
 # 2 problem

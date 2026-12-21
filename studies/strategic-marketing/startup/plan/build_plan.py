@@ -135,7 +135,7 @@ def build(toc_pages=None):
     p.add_run().add_picture("vahan_logo.png", width=Cm(4.2))
     pp = c(C.SUB, 13, True, 10, False, NAVY); pborder(pp, "bottom", "E79501", 18, 8)
     p = d.add_paragraph(); p.paragraph_format.space_before = Pt(60); p.alignment = WD_ALIGN_PARAGRAPH.RIGHT
-    p.add_run("Կատարեց՝ ").bold = True; p.add_run("Վարսինե Հովհաննիսյան\n")
+    p.add_run("Ուսանող՝ ").bold = True; p.add_run("Վարսինե Հովհաննիսյան\n")
     p.add_run("Ծրագիր՝ ").bold = True; p.add_run("«Մարքեթինգ», մագիստրատուրա, 1-ին կուրս")
     c("Երևան, 2026", 12, False, 40)
     d.add_paragraph().add_run().add_break(WD_BREAK.PAGE)
