@@ -109,6 +109,9 @@ QA = [
  ("Was integration a good strategy? What do you recommend?", "Ինտեգրումը լա՞վ ռազմավարություն էր. ի՞նչ ես առաջարկում։",
   "Yes. TikTok is strong in a fast-growing market (Quadrant I, Grand Strategy Matrix). Protect the algorithm, grow shopping step by step, watch legal risks with KRIs, work with music companies.",
   "Այո. TikTok-ը ուժեղ է արագ աճող շուկայում (I քառորդ)։ Պաշտպանել ալգորիթմը, առևտուրը զարգացնել քայլ առ քայլ, ռիսկերին հետևել KRI-ով, համագործակցել լեյբլների հետ։"),
+ ("Was Musical.ly the old name of TikTok?", "Musical.ly-ը TikTok-ի նախկին անո՞ւնն էր։",
+  "No. Musical.ly was a separate competitor, made in 2014 by another company. ByteDance made its own TikTok in 2017, bought Musical.ly in 2017 and joined it with TikTok in 2018. Its users moved to TikTok, so many people think it was the old TikTok.",
+  "Ոչ։ Musical.ly-ը առանձին մրցակից էր, ստեղծվել էր 2014-ին այլ ընկերության կողմից։ ByteDance-ը 2017-ին թողարկեց իր TikTok-ը, նույն տարում գնեց Musical.ly-ը և 2018-ին միացրեց TikTok-ին։ Օգտատերերը տեղափոխվեցին TikTok, դրա համար շատերը կարծում են, թե դա նախկին TikTok-ն էր։"),
 ]
 p = par("Part B. Possible questions and answers · Հնարավոր հարցեր և պատասխաններ", 12, True, NAVY, before=6, after=2, keep=True)
 for i, (q, qh, a, ah) in enumerate(QA, 1):
