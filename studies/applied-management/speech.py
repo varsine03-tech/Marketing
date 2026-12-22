@@ -10,7 +10,7 @@ FONT = "Sylfaen"; NAVY = RGBColor(0x1F, 0x2A, 0x44); GREY = RGBColor(0x33, 0x33,
 OUT = "Varsine_Hovhannisyan_TikTok_Speech.docx"
 EN = [
  [("Good morning. My name is Varsine Hovhannisyan. My topic is ", False), ("“Vertical Integration as a Strategic Tool: The Case of TikTok.”", True)],
- [("Integration", True), (" means that a company takes control of its suppliers, its sellers or its competitors. There are three types: ", False), ("backward, forward and horizontal.", True)],
+ [("Integration", True), (" means that a company takes control of its suppliers, its sellers or its competitors. There are three types: ", False), ("backward, forward and horizontal.", True), (" Vertical integration has two directions: backward and forward. Horizontal integration is a separate type, but David puts all three in the same group, so I talk about all three.", False)],
  [("TikTok belongs to the Chinese company ", False), ("ByteDance", True), (". TikTok started in 2017. Today it has more than ", False), ("one billion users.", True)],
  [("First, horizontal integration.", True), (" In 2017 ByteDance bought ", False), ("Musical.ly", True), (", a competitor. In 2018 it joined Musical.ly with TikTok. So TikTok got many users in the US and Europe very fast.", False)],
  [("Second, backward integration.", True), (" This is the most important type for TikTok. TikTok makes its own ", False), ("algorithm", True), (", its own editing app ", False), ("CapCut", True), (" and its own music service ", False), ("SoundOn", True), (". So it depends less on music companies. The algorithm is TikTok’s special strength: it is valuable, rare and hard to copy.", False)],
@@ -20,7 +20,7 @@ EN = [
 ]
 HY = [
  [("Բարի առավոտ։ Ես Վարսինե Հովհաննիսյանն եմ։ Իմ թեման է ", False), ("«Ուղղահայաց ինտեգրումը որպես ռազմավարական գործիք. TikTok-ի օրինակը»։", True)],
- [("Ինտեգրումը", True), (" նշանակում է, որ ընկերությունը վերահսկողության տակ է վերցնում իր մատակարարներին, վաճառողներին կամ մրցակիցներին։ Կա երեք տեսակ՝ ", False), ("հետադարձ, առաջընթաց և հորիզոնական։", True)],
+ [("Ինտեգրումը", True), (" նշանակում է, որ ընկերությունը վերահսկողության տակ է վերցնում իր մատակարարներին, վաճառողներին կամ մրցակիցներին։ Կա երեք տեսակ՝ ", False), ("հետադարձ, առաջընթաց և հորիզոնական։", True), (" Ուղղահայաց ինտեգրումն ունի երկու ուղղություն՝ հետադարձ և առաջընթաց։ Հորիզոնականը առանձին տեսակ է, բայց David-ը երեքը դնում է նույն խմբում, դրա համար խոսում եմ երեքի մասին էլ։", False)],
  [("TikTok-ը պատկանում է չինական ", False), ("ByteDance", True), (" ընկերությանը։ TikTok-ը ստեղծվել է 2017-ին, և այսօր այն ունի ավելի քան ", False), ("մեկ միլիարդ օգտատեր։", True)],
  [("Առաջինը՝ հորիզոնական ինտեգրում։", True), (" 2017-ին ByteDance-ը գնեց մրցակից ", False), ("Musical.ly", True), ("-ը, իսկ 2018-ին այն միացրեց TikTok-ին։ Այդպես TikTok-ը շատ արագ ստացավ ԱՄՆ-ի և Եվրոպայի օգտատերերին։", False)],
  [("Երկրորդը՝ հետադարձ ինտեգրում։", True), (" TikTok-ի համար սա ամենակարևոր տեսակն է։ TikTok-ը ունի իր սեփական ", False), ("ալգորիթմը", True), (", ", False), ("CapCut", True), (" խմբագրիչը և ", False), ("SoundOn", True), (" երաժշտական ծառայությունը, ուստի քիչ է կախված երաժշտական ընկերություններից։ Ալգորիթմը TikTok-ի հատուկ ուժն է. այն արժեքավոր է, հազվադեպ և դժվար պատճենվող։", False)],
@@ -45,10 +45,10 @@ def block(paras, size):
         for t, b in parts:
             r = p.add_run(t); r.bold = b; r.font.size = Pt(size); r.font.color.rgb = GREY
 head("Speech · TikTok (≈2 minutes)")
-block(EN, 11)
+block(EN, 10.5)
 p = d.add_paragraph(); p.paragraph_format.space_after = Pt(2)
 head("Խոսք · հայերեն թարգմանություն")
-block(HY, 10)
+block(HY, 9.5)
 d.save(OUT)
 subprocess.run(["soffice", "--headless", "--convert-to", "pdf", OUT], capture_output=True)
 print(subprocess.run(["pdfinfo", OUT.replace(".docx", ".pdf")], capture_output=True, text=True).stdout.split("Pages:")[1].split()[0], "pages")
