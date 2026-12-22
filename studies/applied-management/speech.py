@@ -45,10 +45,10 @@ def block(paras, size):
         for t, b in parts:
             r = p.add_run(t); r.bold = b; r.font.size = Pt(size); r.font.color.rgb = GREY
 head("Speech · TikTok (≈2 minutes)")
-block(EN, 11.5)
+block(EN, 11)
 p = d.add_paragraph(); p.paragraph_format.space_after = Pt(2)
 head("Խոսք · հայերեն թարգմանություն")
-block(HY, 10.5)
+block(HY, 10)
 d.save(OUT)
 subprocess.run(["soffice", "--headless", "--convert-to", "pdf", OUT], capture_output=True)
 print(subprocess.run(["pdfinfo", OUT.replace(".docx", ".pdf")], capture_output=True, text=True).stdout.split("Pages:")[1].split()[0], "pages")
