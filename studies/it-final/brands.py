@@ -17,6 +17,8 @@ V = {
     "student": "Վարսինե Հովհաննիսյան",
     "mascot": "Նուրա",
     "mascot_role": "AURA-ի թվային սննդաբանը",
+    "mascot_gen": "Նուրայի",
+    "mascot_def": "Նուրան",
     "mascot_look": "Young friendly woman nutritionist character, 3D Pixar-like stylized, warm smile, dark wavy hair in a low bun, round glasses, mint-green chef jacket with a small white leaf logo on the chest, sage-green apron, holding a tablet; soft cream background, clean studio light",
     "colors": {"main": "#2F6B4F", "dark": "#1E3D2F", "accent": "#F2B544", "bg": "#F7F4EC", "card": "#FFFFFF", "soft": "#E6EFE8"},
     "font_head": "Montserrat",
