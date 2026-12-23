@@ -119,7 +119,7 @@ footer{background:#111;color:#bbb;text-align:center;padding:24px;font-size:13px}
 <footer>© 2027 AURA · Առողջ սննդի առաքում Երևանում · Ուսումնական նախագիծ՝ Վարսինե Հովհաննիսյան, ԵՊՀ</footer>
 <iframe name="gf" style="display:none"></iframe>
 <script>
-const PLANS=[["Balance", 6900], ["Fit & Active", 8500], ["Detox", 7500], ["Executive", 9900]];const FORM={"action": "https://docs.google.com/forms/d/e/1FAIpQLScNZ5_ORQEJWtKxmMQEBu9qQbKqk7hbK-kiq0tAfljkCwrlLg/formResponse", "view": "https://docs.google.com/forms/d/e/1FAIpQLScNZ5_ORQEJWtKxmMQEBu9qQbKqk7hbK-kiq0tAfljkCwrlLg/viewform", "fields": {"plan": "entry.1549807237", "days": "entry.1286829514", "name": "entry.1667166621", "phone": "entry.125481217", "address": "entry.599945957", "notes": "entry.1437405411"}};
+const PLANS=[["Balance", 6900], ["Fit & Active", 8500], ["Detox", 7500], ["Executive", 9900]];const FORM={"action": "https://docs.google.com/forms/d/e/1FAIpQLScSg3FLcqrPpohGsxPU0zrVZnEL-4NOb6ouugoM1_nKiSGqcw/formResponse", "view": "https://docs.google.com/forms/d/e/1FAIpQLScSg3FLcqrPpohGsxPU0zrVZnEL-4NOb6ouugoM1_nKiSGqcw/viewform", "fields": {"plan": "entry.10493016", "days": "entry.1552218088", "name": "entry.1523424458", "phone": "entry.737987187", "address": "entry.1438736024", "notes": "entry.1488161098"}};
 document.querySelectorAll('[data-plan]').forEach(a=>a.addEventListener('click',()=>{document.getElementById('plan').value=a.dataset.plan}));
 function pick(){const g=goal.value,kg=+document.getElementById('kg').value||65,act=+document.getElementById('act').value,d=document.getElementById('days').value;
 let kcal=Math.round(kg*22*act/50)*50;if(g=='lose')kcal-=400;if(g=='gain')kcal+=300;if(g=='detox')kcal=Math.min(kcal-500,1400);
