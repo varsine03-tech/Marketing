@@ -1,0 +1,26 @@
+{
+ "varsine": {
+  "action": "https://docs.google.com/forms/d/e/1FAIpQLScNZ5_ORQEJWtKxmMQEBu9qQbKqk7hbK-kiq0tAfljkCwrlLg/formResponse",
+  "view": "https://docs.google.com/forms/d/e/1FAIpQLScNZ5_ORQEJWtKxmMQEBu9qQbKqk7hbK-kiq0tAfljkCwrlLg/viewform",
+  "fields": {
+   "plan": "entry.1549807237",
+   "days": "entry.1286829514",
+   "name": "entry.1667166621",
+   "phone": "entry.125481217",
+   "address": "entry.599945957",
+   "notes": "entry.1437405411"
+  }
+ },
+ "milena": {
+  "action": "https://docs.google.com/forms/d/e/1FAIpQLSe8f2Kd7I6fXZgc1Pm7cAkw7zCSOySWxHPjkn1bZnBOtWbf6Q/formResponse",
+  "view": "https://docs.google.com/forms/d/e/1FAIpQLSe8f2Kd7I6fXZgc1Pm7cAkw7zCSOySWxHPjkn1bZnBOtWbf6Q/viewform",
+  "fields": {
+   "plan": "entry.484524395",
+   "days": "entry.1128900847",
+   "name": "entry.586264136",
+   "phone": "entry.2011576116",
+   "address": "entry.567164357",
+   "notes": "entry.1875700834"
+  }
+ }
+}

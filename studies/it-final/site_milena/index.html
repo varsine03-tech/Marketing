@@ -119,7 +119,7 @@ footer{background:#111;color:#bbb;text-align:center;padding:24px;font-size:13px}
 <footer>© 2027 AURA · Առողջ սննդի առաքում Երևանում · Ուսումնական նախագիծ՝ Միլենա Ասատրյան, ԵՊՀ</footer>
 <iframe name="gf" style="display:none"></iframe>
 <script>
-const PLANS=[["Balance", 7200], ["Fit & Active", 8900], ["Detox", 7800], ["Executive", 10500]];const FORM={"action": "", "fields": {}};
+const PLANS=[["Balance", 7200], ["Fit & Active", 8900], ["Detox", 7800], ["Executive", 10500]];const FORM={"action": "https://docs.google.com/forms/d/e/1FAIpQLSe8f2Kd7I6fXZgc1Pm7cAkw7zCSOySWxHPjkn1bZnBOtWbf6Q/formResponse", "view": "https://docs.google.com/forms/d/e/1FAIpQLSe8f2Kd7I6fXZgc1Pm7cAkw7zCSOySWxHPjkn1bZnBOtWbf6Q/viewform", "fields": {"plan": "entry.484524395", "days": "entry.1128900847", "name": "entry.586264136", "phone": "entry.2011576116", "address": "entry.567164357", "notes": "entry.1875700834"}};
 document.querySelectorAll('[data-plan]').forEach(a=>a.addEventListener('click',()=>{document.getElementById('plan').value=a.dataset.plan}));
 function pick(){const g=goal.value,kg=+document.getElementById('kg').value||65,act=+document.getElementById('act').value,d=document.getElementById('days').value;
 let kcal=Math.round(kg*22*act/50)*50;if(g=='lose')kcal-=400;if(g=='gain')kcal+=300;if(g=='detox')kcal=Math.min(kcal-500,1400);
