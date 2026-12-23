@@ -35,6 +35,8 @@ M = {
     "student": "Միլենա Ասատրյան",
     "mascot": "Շեֆ Արի",
     "mascot_role": "AURA-ի վիրտուալ շեֆ-խորհրդատուն",
+    "mascot_gen": "Շեֆ Արիի",
+    "mascot_def": "Շեֆ Արին",
     "mascot_look": "Cheerful young male chef character, 3D Pixar-like stylized, short curly hair, neat short beard, terracotta-orange chef jacket with a small golden sun logo, white tall chef hat, holding a wooden spoon; warm sand background, clean studio light",
     "colors": {"main": "#C8553D", "dark": "#5B2A1F", "accent": "#2A9D8F", "bg": "#FBF3EA", "card": "#FFFFFF", "soft": "#F6E1D6"},
     "font_head": "Playfair Display",

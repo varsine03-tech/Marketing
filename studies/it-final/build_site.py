@@ -84,7 +84,7 @@ footer{{background:#111;color:#bbb;text-align:center;padding:24px;font-size:13px
 <div class="plans">{plans_cards}</div>
 <table><tr><th>Փաթեթ</th><th>Կալորիա/օր</th><th>1 օր</th><th>5 օր (−5%)</th><th>20 օր (−15%)</th></tr>{compare}</table></div></section>
 
-<section id="video"><div class="wrap"><h2>Ծանոթացիր {e(b['mascot'])}-ի հետ</h2><p class="muted">Դիտիր տեսանյութը և անցիր կարճ ընտրիչը. {e(b['mascot'])}-ն կառաջարկի քո փաթեթը։</p>
+<section id="video"><div class="wrap"><h2>Ծանոթացիր {e(b.get('mascot_gen', b['mascot']+'-ի'))} հետ</h2><p class="muted">Դիտիր տեսանյութը և անցիր կարճ ընտրիչը. {e(b.get('mascot_def', b['mascot']+'-ն'))} կառաջարկի քո փաթեթը։</p>
 <div class="video"><video src="assets/aura.mp4" controls playsinline poster="assets/mascot_3.png"></video>
 <div class="quiz"><img src="assets/mascot_3.png" alt="" style="width:90px;border-radius:50%;float:right">
 <b>Անհատական ընտրիչ</b>
