@@ -1,0 +1,216 @@
+import sys,subprocess,os,numpy as np
+from PIL import Image,ImageDraw,ImageFont
+S=sys.argv[1]; MODE=sys.argv[2]
+W,H,F=1080,1920,30; U,Rw=180,120
+GREY=(218,218,218); BLK=(12,12,12); WH=(255,255,255)
+hx=lambda s:tuple(int(s[i:i+2],16) for i in (1,3,5))
+def font(n,s,w=900):
+    f=ImageFont.truetype(f"{S}/fonts/{n}.ttf",s)
+    f.set_variation_by_axes([w,100] if n=="arm" else [w]); return f
+_fc={}
+def fnt(n,s):
+    if (n,s) not in _fc:_fc[(n,s)]=font(n,s,900 if n=="inter" else 800)
+    return _fc[(n,s)]
+SZ={"edgar":(640,360),"gor":(1280,720),"sona":(1280,720),"armine":(1920,1080),"maggie":(1920,1080),"rubina":(1920,1080)}
+CL={}   # name->(key,src,dur,cx,cy,hf,w,h)
+def clip(key,src,dur,cx,cy,hf,w,h):
+    n=f"{key}_{src:.2f}_{dur:.2f}_{cx}_{cy}_{hf}_{w}x{h}"; CL[n]=(key,src,dur,cx,cy,hf,w,h); return n
+def extract(n):
+    p=f"{S}/clips/{n}.raw"
+    if os.path.exists(p): return
+    key,src,dur,cx,cy,hf,w,h=CL[n]; sw,sh=SZ[key]
+    ch=sh*hf; cw=ch*w/h
+    if cw>sw: cw=sw; ch=cw*h/w
+    x=min(max(cx*sw-cw/2,0),sw-cw); y=min(max(cy*sh-ch/2,0),sh*(0.86 if key=="rubina" else 1)-ch); y=max(y,0)
+    sharp="unsharp=5:5:0.7:3:3:0" if key in("edgar","gor","sona") else "null"
+    subprocess.run(["ffmpeg","-v","error","-ss",f"{src:.3f}","-i",f"{S}/src/{key}.mp4","-t",f"{dur+.2:.3f}","-vf",f"fps={F},crop={int(cw)}:{int(ch)}:{int(x)}:{int(y)},scale={w}:{h}:flags=lanczos,{sharp},eq=contrast=1.06:saturation=1.08","-f","rawvideo","-pix_fmt","rgb24","-y",p+".t"],check=True); os.rename(p+".t",p)
+_mm={}
+def frame(n,i):
+    if n not in _mm:
+        w,h=CL[n][6:]; a=np.memmap(f"{S}/clips/{n}.raw",np.uint8,"r"); _mm[n]=a[:len(a)//(w*h*3)*(w*h*3)].reshape(-1,h,w,3)
+    a=_mm[n]; return a[min(max(i,0),len(a)-1)]
+IT=[]
+ease=lambda p:1-(1-min(max(p,0),1))**4
+def grow(x,y,w,h,an,p):
+    if an=="L":return x,y,round(w*p),h
+    if an=="R":k=round(w*p);return x+w-k,y,k,h
+    if an=="U":return x,y,w,round(h*p)
+    if an=="D":k=round(h*p);return x,y+h-k,w,k
+    return x,y,w,h
+def R(t0,t1,x,y,w,h,c,an="L",d=.24):IT.append(("R",t0,t1,[int(v) for v in(x*U,y*Rw,w*U,h*Rw)],c,an,d))
+def V(t0,t1,x,y,w,h,n,o,an="L",d=.24):IT.append(("V",t0,t1,[int(v) for v in(x*U,y*Rw,w*U,h*Rw)],n,an,d,o))
+def T(t0,t1,x,y,s,size,c,fn="inter",an="up",d=.2,anchor="ls"):IT.append(("T",t0,t1,(x,y),s,an,d,size,c,fn,anchor))
+def fit(s,wmax,fn="inter",cap=400):
+    k=100; w=fnt(fn,k).getlength(s); return int(min(cap,wmax/w*k))
+A=dict(
+ rubina=dict(n=("Kafieva","Rubina"),c="#ed8207",ink=BLK),
+ edgar=dict(n=("Edgar","Grigoryan"),c="#120A8F",ink=WH),
+ sona=dict(n=("Sona","Parsamyan"),c="#A5490C",ink=WH),
+ gor=dict(n=("Gor","Yengoyan"),c="#71DECE",ink=BLK),
+ armine=dict(n=("Armine","Avetisyan"),c="#963417",ink=WH),
+ maggie=dict(n=("Maggie","Araratyan"),c="#212b17",ink=WH))
+ORD=["rubina","edgar","sona","gor","armine","maggie"]
+VO=[] # (key,src0,src1,time)
+def seg(T0,k,D,talk,phases,subs,br):
+    """talk: list (t_from,src_at_t_from,t_to,cx,cy,hf)"""
+    a=A[k]; C=hx(a["c"]); I=a["ink"]; E=T0+D+.26  # hold under next wipe
+    G_=globals()["T"]
+    def T(t0,*q,**k): G_(max(t0,T0+.17),*q,**k)
+    def tv(t0,t1,x,y,w,h,an):
+        for f,src,to,cx,cy,hf in talk:
+            s,e=max(t0,f),min(t1,to)
+            if e-s<.03: continue
+            last=(to>=D)
+            n=clip(k,src+(s-f),(e-s)+(.3 if last else 0),cx,cy,hf,int(w*U),int(h*Rw))
+            V(T0+s,(E if e>=D else T0+e),x,y,w,h,n,T0+s,an if s==t0 else "0")
+    def bv(t0,t1,x,y,w,h,b,an):
+        key,src,cx,cy,hf=b; e=E if t1>=D else T0+t1
+        V(T0+t0,e,x,y,w,h,clip(key,src,e-T0-t0,cx,cy,hf,int(w*U),int(h*Rw)),T0+t0,an)
+    # colour field arrives as stepped rows
+    for i in range(4): R(T0+i*.045,E,0,i*4,6,4,C,"L" if ORD.index(k)%2==0 else "R",.22)
+    n1,n2=a["n"]; big=fit(n2,960,cap=300)
+    sy=[]
+    for pi,(ph,t0,t1,b) in enumerate(phases):
+        e=E if t1>=D else T0+t1; s=T0+t0
+        if pi: R(s,e,0,0,6,16,C,"0")
+        an="L" if pi%2==0 else "R"
+        if ph=="A":   # framed panel, label like a clip on a timeline
+            tv(t0,t1,0,2.5,5,6.5,an); R(s+.06,e,5,2.5,1,2.5,GREY,"U"); R(s+.12,e,5,5,1,2,BLK,"D")
+            T(s+.08,e,40,250,f"{n1} {n2}",fit(f"{n1} {n2}",860,cap=96),I)
+            T(s+.12,e,40,1560,a["c"].upper(),225,I); sy.append((t0,t1,1200,I))
+        if ph=="B":   # full bleed, stepped blocks eat the frame
+            tv(t0,t1,0,0,6,10,an); R(s+.04,e,0,9,2,1,C,"L"); R(s+.08,e,4,0,2,1.5,GREY,"R"); R(s+.12,e,5,1.5,1,1.5,C,"R")
+            T(s+.1,e,40,1655,n1,fit(n1,1000,cap=235),I); sy.append((t0,t1,1300,I))
+        if ph=="C":   # three bands
+            bv(t0,t1,0,0,6,4,b,"R"); tv(t0,t1,0,4,6,6,"L"); R(s+.1,e,0,4,1,1,C,"L"); R(s+.1,e,5,3,1,1,GREY,"R")
+            T(s+.1,e,40,1655,n2,fit(n2,1000,cap=235),I); sy.append((t0,t1,1300,I))
+        if ph=="E":   # name on top, picture, b-roll square
+            tv(t0,t1,0,3.5,6,5.5,an); R(s+.05,e,0,3,3,.5,GREY,"L"); T(s+.05,e,40,320,n2,fit(n2,1000,cap=240),I)
+            if b: bv(t0,t1,3,11.5,3,4.5,b,"D"); R(s+.1,e,2,14,1,2,GREY,"D")
+            T(s+.1,e,40,1590,a["c"].upper(),fit(a["c"].upper(),450 if b else 1000,cap=225),I); sy.append((t0,t1,1200,I))
+        if ph=="F":   # picture only, b-roll full with block label
+            bv(t0,t1,0,0,6,10,b,an); R(s+.06,e,0,8.5,3,1.5,C,"L"); R(s+.1,e,3,9.25,1.5,.75,GREY,"L")
+            T(s+.1,e,40,1655,n1,fit(n1,1000,cap=235),I); sy.append((t0,t1,1300,I))
+    # opening flash of the name, big, before the picture
+    for s0,s1,lines in subs:
+        for t0,t1,y,c in sy:
+            p,q=max(s0,t0),min(s1,t1)
+            if q-p<.08: continue
+            e=E if q>=D else T0+q
+            for j,l in enumerate(lines): T(T0+p,e,40,y+j*94,l,fit(l,1000,"arm",86),c,"arm","up" if p==s0 else "0",.12)
+G=.35
+t=1.5
+def add(k,D,*x):
+    global t; seg(t,k,D,*x); t+=D
+inf=99
+VO+= [("rubina",213.54,216.74,t+G)]
+add("rubina",4.0,[(0,213.54-G,inf,.40,.42,.80)],
+ [("A",0,1.4,None),("B",1.4,2.6,None),("C",2.6,4.0,("rubina",99.6,.62,.36,.62))],
+ [(.4,1.7,["Ես կուզենայի","երևի մի"]),(1.7,4.0,["200 տարի","ապրել"])],None)
+VO+= [("edgar",174.07,178.72,t+G)]
+add("edgar",5.5,[(0,174.07-G,inf,.37,.55,.86)],
+ [("E",0,1.6,("edgar",2119.6,.55,.3,.6)),("C",1.6,3.4,("edgar",2125.6,.5,.33,.55)),("A",3.4,5.5,None)],
+ [(.35,1.6,["Ես հիշում եմ,"]),(1.6,2.7,["որ իսկապես"]),(2.7,3.65,["սիրահարվեցի"]),(3.65,5.5,["քանդակագործությանը"])],None)
+VO+= [("sona",31.46,32.66,t+G),("sona",33.04,35.44,t+G+1.2)]
+add("sona",4.0,[(0,107.0,0.66,.40,.5,.86),(0.66,31.46+0.66-G,G+1.2,.375,.46,.74),(G+1.2,33.04,inf,.375,.46,.74)],
+ [("B",0,1.55,None),("C",1.55,2.7,("sona",64.4,.745,.32,.22)),("A",2.7,4.0,None)],
+ [(.35,1.55,["Ես Սոնան եմ"]),(1.55,4.0,["Նկարում եմ"])],None)
+VO+= [("gor",458.52,461.12,t+G)]
+add("gor",3.5,[(0,458.52-G,inf,.43,.58,.84)],
+ [("A",0,1.35,None),("C",1.35,2.4,("gor",397.4,.58,.45,.8)),("E",2.4,3.5,("gor",224.6,.55,.5,1.0))],
+ [(.35,1.35,["Մանկության","տարիներին"]),(1.35,3.5,["ծառ էի սիրում","նկարել"])],None)
+VO+= [("armine",324.38,327.92,t+G)]
+_at=[(0,324.38-G,2.26,.55,.45,.9),(2.26,324.38+2.26-G,inf,.62,.5,.98)]
+add("armine",4.0,_at,
+ [("E",0,1.15,("armine",234.5,.62,.45,.9)),("F",1.15,2.28,("armine",234.9,.6,.5,1.0)),("B",2.28,4.0,None)],
+ [(.35,1.15,["Այս բոլոր կանայք,"]),(1.15,2.28,["որ ես քանդակում եմ,"]),(2.28,4.0,["դրանք շատ","իմ մասին են"])],None)
+VO+= [("maggie",66.76,69.72,t+G)]
+add("maggie",3.5,[(0,66.76-G,inf,.57,.46,.86)],
+ [("C",0,1.3,("maggie",140.4,.45,.5,.8)),("A",1.3,2.3,None),("F",2.3,3.5,("maggie",70.6,.5,.5,1.0))],
+ [(.35,1.3,["Ես ինչ-որ չափով"]),(1.3,2.3,["հիշողություններ"]),(2.3,3.5,["եմ մեջը պահում"])],None)
+# ---- six bands
+fin=t; VO+= [("armine",397.5,399.5,t+.3)]
+SIX=dict(rubina=(217.9,.40,.36,.42),edgar=(555,.42,.42,.5),sona=(1957.6,.37,.40,.42),gor=(1399.5,.40,.45,.45),armine=(397.2,.63,.42,.42),maggie=(180.4,.68,.36,.45))
+h=16/6; LE=fin+2.6
+for i,k in enumerate(ORD):
+    y=i*h; C=hx(A[k]["c"]); s=fin+i*.05; left=i%2==0
+    R(s,LE,0,y,6,h,C,"L" if left else "R")
+    src,cx,cy,hf=SIX[k]; dur=2.6-i*.05
+    V(s+.08,LE,2.5 if left else 0,y,3.5,h,clip(k,src+i*.05+.08,dur,cx,cy,hf,630,320),s+.08,"R" if left else "L")
+    n1,n2=A[k]["n"]; x=36 if left else 666
+    if k!="armine":
+        T(s+.14,LE,x,int(y*Rw)+150,n1,fit(n1,370,cap=86),A[k]["ink"]); T(s+.14,LE,x,int(y*Rw)+215,n2,fit(n2,370,cap=64),A[k]["ink"])
+    else: 
+        for j,(o,l) in enumerate([(.3,"Ինչ ձեր"),(.62,"մտքով"),(.62,"անցնում ա,"),(1.5,"արեք")]): T(fin+o,LE,x,int(y*Rw)+84+j*72,l,fit(l,385,"arm",66),WH,"arm")
+# ---- bars
+BAR=[(0,5.4,1.9),(2.1,5.4,1.7),(4.0,5.4,2.0),(.5,8.2,1.4),(2.1,8.2,2.0),(4.3,8.2,1.7)]
+END=LE+2.4
+def bars(t0,t1,seq):
+    R(t0,t1,0,0,6,16,GREY,"0")
+    IT.append(("BARS",t0,t1,None,seq,"0",0))
+bars(0,1.8,"open"); IT.insert(0,IT.pop()); IT.insert(0,IT.pop())
+bars(LE-.02,END,"close")
+if MODE=="info": print(t,LE,END); sys.exit()
+def rend_bars(d,im,t,seq,t0):
+    for i,k in enumerate(ORD):
+        x,y,w=BAR[i]; C=hx(A[k]["c"]); X,Y,WW,HH=x*U,y*Rw,w*U,2*Rw
+        if seq=="open":
+            # steps: hold cover, shuffle sideways on the beat, then rubina's bar opens the film
+            sh=[0,.5,-.35,.4,-.4,.3][i]*U
+            off=sh*(ease((t-.25)/.2)-ease((t-.75)/.2)); X+=off
+            hh=ease((t-.75-i*.02)/.24)-ease((t-1.2)/.2); Y-=hh*(60 if i<3 else -60)*1.0; HH+=hh*60
+        else:
+            q=t-t0; bx=(0,i*h*Rw,W,h*Rw); p=ease((q-.05-i*.03)/.42)
+            tgt=(U*(.0)+i*U,14.6*Rw if 0 else 1500,U,150)
+            X,Y,WW,HH=[bx[j]+(tgt[j]-bx[j])*p for j in range(4)]
+        d.rectangle([round(X),round(Y),round(X+WW)-1,round(Y+HH)-1],fill=C)
+        if seq=="open":
+            n=A[k]["n"][0] if k!="rubina" else "Rubina"
+            d.text((round(X)+4+(20 if x==0 else 0),round(Y)-22 if i<3 else round(Y+HH)+22),n,font=fnt("inter",64),fill=BLK,anchor="ls" if i<3 else "lt")
+    if seq=="close":
+        q=t-t0
+        p=ease((q-.4)/.3)
+        if q>.4:
+            L=LOGO; m=L.crop((0,0,L.width,int(L.height*p) or 1)); im.paste(BLK,( (W-L.width)//2,560),m)
+        if q>.7: d.text((W//2,1290),"YouTube  @MeetArte",font=fnt("inter",62),fill=BLK,anchor="mm")
+def loadlogo():
+    p=f"{S}/src/logo.png"
+    if not os.path.exists(p): subprocess.run(["ffmpeg","-v","error","-ss","26","-i",f"{S}/src/sona.mp4","-frames:v","1","-y",p])
+    g=Image.open(p).convert("L"); a=np.array(g); ys,xs=np.where(a>120); g=g.crop((xs.min()-2,ys.min()-2,xs.max()+3,ys.max()+3))
+    k=560/g.width; g=g.resize((560,round(g.height*k)),Image.LANCZOS)
+    return g.point(lambda v:int(min(max((v-95)*4,0),255)))
+def draw(t):
+    im=Image.new("RGB",(W,H),GREY); d=ImageDraw.Draw(im)
+    for it in IT:
+        k,t0,t1,box=it[:4]
+        if not(t0-1e-6<=t<t1-1e-6): continue
+        if k=="BARS": rend_bars(d,im,t,it[4],t0); continue
+        p=1 if it[5]=="0" else ease((t-t0+1/F)/it[6])
+        if k in"RV":
+            x,y,w,hh=grow(*box,it[5],p)
+            if w<1 or hh<1: continue
+            if k=="R": d.rectangle([x,y,x+w-1,y+hh-1],fill=it[4])
+            else:
+                fr=frame(it[4],round((t-it[7])*F)); a=fr[y-box[1]:y-box[1]+hh,x-box[0]:x-box[0]+w]
+                im.paste(Image.fromarray(np.ascontiguousarray(a)),(x,y))
+        else:
+            _,_,_,(x,y),s,an,_,size,c,fn,anc=it
+            f=fnt(fn,size); 
+            if p>=.995 or an=="0": d.text((x,y),s,font=f,fill=c,anchor=anc)
+            else:
+                hh=int(size*1.35); m=Image.new("L",(W-x,hh),0); ImageDraw.Draw(m).text((0,size+int((1-p)*hh)),s,font=f,fill=255,anchor=anc); im.paste(c,(x,y-size),m)
+    return im
+if MODE=="extract":
+    from concurrent.futures import ThreadPoolExecutor as P
+    list(P(4).map(extract,CL)); print(len(CL),"clips",END)
+elif MODE=="stills":
+    LOGO=loadlogo(); ts=[float(x) for x in sys.argv[4:]]
+    ims=[draw(x).resize((270,480),Image.LANCZOS) for x in ts]; n=8; r=-(-len(ims)//n)
+    sh=Image.new("RGB",(n*276,r*486),(255,0,255)); [sh.paste(m,((i%n)*276,(i//n)*486)) for i,m in enumerate(ims)]; sh.save(sys.argv[3],quality=88)
+elif MODE=="part":
+    LOGO=loadlogo(); i,n=int(sys.argv[3]),int(sys.argv[4]); N=round(END*F); a,b=N*i//n,N*(i+1)//n
+    p=subprocess.Popen(["ffmpeg","-v","error","-f","rawvideo","-pix_fmt","rgb24","-s",f"{W}x{H}","-r",str(F),"-i","-","-c:v","libx264","-crf","16","-preset","veryfast","-threads","1","-pix_fmt","yuv420p","-y",f"{S}/out/p{i}.mp4"],stdin=subprocess.PIPE)
+    for j in range(a,b): p.stdin.write(draw(j/F).tobytes())
+    p.stdin.close(); p.wait()
+elif MODE=="vo":
+    import json; print(json.dumps(dict(vo=VO,end=END,t=t,LE=LE)))
