@@ -60,7 +60,13 @@ def seg(T0,k,D,talk,phases,subs,br):
         for f,src,to,cx,cy,hf in talk:
             s,e=max(t0,f),min(t1,to)
             if e-s<.03: continue
-            last=(to>=D)
+            last=(to>=D); fy=FY[k]; clos=not(k=="sona" and src<109)
+            if clos and not(k=="armine" and to<3):
+                hf={"A":.72,"B":.74,"C":hf,"E":hf}[PH[0]]
+                if k=="rubina": hf={"A":.6,"B":.62}.get(PH[0],.72)
+                if k=="sona" and PH[0]=="C": hf=.66
+                cy=fy+(.5-{"A":.29,"B":.27,"C":.27,"E":.5}[PH[0]])*hf
+                cy=min(max(cy,hf/2),(.86 if k=="rubina" else 1)-hf/2)
             n=clip(k,src+(s-f),(e-s)+(.3 if last else 0),cx,cy,hf,int(w*U),int(h*Rw))
             V(T0+s,(E if e>=D else T0+e),x,y,w,h,n,T0+s,an if s==t0 else "0")
     def bv(t0,t1,x,y,w,h,b,an):
@@ -73,32 +79,36 @@ def seg(T0,k,D,talk,phases,subs,br):
     for pi,(ph,t0,t1,b) in enumerate(phases):
         e=E if t1>=D else T0+t1; s=T0+t0
         if pi: R(s,e,0,0,6,16,C,"0")
-        an="L" if pi%2==0 else "R"
-        if ph=="A":   # framed panel, label like a clip on a timeline
-            tv(t0,t1,0,2.5,5,6.5,an); R(s+.06,e,5,2.5,1,2.5,GREY,"U"); R(s+.12,e,5,5,1,2,BLK,"D")
-            T(s+.08,e,40,250,f"{n1} {n2}",fit(f"{n1} {n2}",860,cap=96),I)
-            T(s+.12,e,40,1560,a["c"].upper(),225,I); sy.append((t0,t1,1200,I))
-        if ph=="B":   # full bleed, stepped blocks eat the frame
-            tv(t0,t1,0,0,6,10,an); R(s+.04,e,0,9,2,1,C,"L"); R(s+.08,e,4,0,2,1.5,GREY,"R"); R(s+.12,e,5,1.5,1,1.5,C,"R")
-            T(s+.1,e,40,1655,n1,fit(n1,1000,cap=235),I); sy.append((t0,t1,1300,I))
-        if ph=="C":   # three bands
-            bv(t0,t1,0,0,6,4,b,"R"); tv(t0,t1,0,4,6,6,"L"); R(s+.1,e,0,4,1,1,C,"L"); R(s+.1,e,5,3,1,1,GREY,"R")
-            T(s+.1,e,40,1655,n2,fit(n2,1000,cap=235),I); sy.append((t0,t1,1300,I))
-        if ph=="E":   # name on top, picture, b-roll square
-            tv(t0,t1,0,3.5,6,5.5,an); R(s+.05,e,0,3,3,.5,GREY,"L"); T(s+.05,e,40,320,n2,fit(n2,1000,cap=240),I)
-            if b: bv(t0,t1,3,11.5,3,4.5,b,"D"); R(s+.1,e,2,14,1,2,GREY,"D")
-            T(s+.1,e,40,1590,a["c"].upper(),fit(a["c"].upper(),450 if b else 1000,cap=225),I); sy.append((t0,t1,1200,I))
-        if ph=="F":   # picture only, b-roll full with block label
-            bv(t0,t1,0,0,6,10,b,an); R(s+.06,e,0,8.5,3,1.5,C,"L"); R(s+.1,e,3,9.25,1.5,.75,GREY,"L")
-            T(s+.1,e,40,1655,n1,fit(n1,1000,cap=235),I); sy.append((t0,t1,1300,I))
+        an="L" if pi%2==0 else "R"; PH[0]=ph
+        # safe zone for every letter and face: x 70..940, y 270..1250
+        if ph=="A":
+            T(s+.08,e,70,345,f"{n1} {n2}",fit(f"{n1} {n2}",870,cap=92),I)
+            tv(t0,t1,0,5,5,8,an); R(s+.06,e,5,5,1,2.5,GREY,"U"); R(s+.12,e,5,7.5,1,2.5,BLK,"D")
+            R(s+.1,e,0,9.4,3.6,1.1,C,"L"); T(s+.16,e,70,1226,a["c"].upper(),120,I); R(s+.1,e,0,14,3,2,GREY,"L"); sy.append((t0,t1,450,I))
+        if ph in"BF":
+            T(s+.1,e,70,408,n1,fit(n1,870,cap=190),I)
+            if ph=="B": tv(t0,t1,0,5.25,6,10.75,an)
+            else: bv(t0,t1,0,5.25,6,10.75,b,an)
+            R(s+.08,e,4,4.5,2,.75,GREY,"R"); R(s+.12,e,5,5.25,1,1,C,"R"); R(s+.04,e,0,14,2,2,C,"L"); R(s+.1,e,2,15,1.5,1,GREY,"L"); sy.append((t0,t1,518,I))
+        if ph=="C":
+            T(s+.1,e,70,408,n2,fit(n2,870,cap=190),I)
+            bv(t0,t1,0,5.25,6,2.5,b,"R"); tv(t0,t1,0,7.75,6,6,"L"); R(s+.1,e,0,7.75,1,1,C,"L"); R(s+.1,e,5,6.75,1,1,GREY,"R"); R(s+.1,e,3,14.5,3,1.5,GREY,"R"); sy.append((t0,t1,518,I))
+        if ph=="E":
+            tv(t0,t1,0,0,6,7.75,an); R(s+.05,e,0,7.25,3,.5,GREY,"L"); R(s+.08,e,5,0,1,1.5,C,"R")
+            T(s+.1,e,70,1235,n2,fit(n2,870,cap=110),I)
+            if not b: R(s+.1,e,2,13,4,3,GREY,"D"); R(s+.14,e,4,11.5,2,1.5,BLK,"R")
+            if b: bv(t0,t1,2,11,4,5,b,"D"); R(s+.1,e,1,14,1,2,GREY,"D")
+            sy.append((t0,t1,1015,I))
     # opening flash of the name, big, before the picture
     for s0,s1,lines in subs:
         for t0,t1,y,c in sy:
             p,q=max(s0,t0),min(s1,t1)
             if q-p<.08: continue
             e=E if q>=D else T0+q
-            for j,l in enumerate(lines): T(T0+p,e,40,y+j*94,l,fit(l,1000,"arm",86),c,"arm","up" if p==s0 else "0",.12)
+            for j,l in enumerate(lines): T(T0+p,e,70,y+j*84,l,fit(l,870,"arm",80),c,"arm","up" if p==s0 else "0",.12)
 G=.35
+PH=["A"]
+FY=dict(rubina=.31,edgar=.40,sona=.47,gor=.43,armine=.47,maggie=.27)
 t=1.5
 def add(k,D,*x):
     global t; seg(t,k,D,*x); t+=D
@@ -113,7 +123,7 @@ add("edgar",5.5,[(0,174.07-G,inf,.37,.55,.86)],
  [(.35,1.6,["Ես հիշում եմ,"]),(1.6,2.7,["որ իսկապես"]),(2.7,3.65,["սիրահարվեցի"]),(3.65,5.5,["քանդակագործությանը"])],None)
 VO+= [("sona",31.46,32.66,t+G),("sona",33.04,35.44,t+G+1.2)]
 add("sona",4.0,[(0,107.0,0.66,.40,.5,.86),(0.66,31.46+0.66-G,G+1.2,.375,.46,.74),(G+1.2,33.04,inf,.375,.46,.74)],
- [("B",0,1.55,None),("C",1.55,2.7,("sona",64.4,.745,.32,.22)),("A",2.7,4.0,None)],
+ [("E",0,1.55,None),("C",1.55,2.7,("sona",64.4,.745,.32,.22)),("E",2.7,4.0,("sona",967.5,.855,.18,.36))],
  [(.35,1.55,["Ես Սոնան եմ"]),(1.55,4.0,["Նկարում եմ"])],None)
 VO+= [("gor",458.52,461.12,t+G)]
 add("gor",3.5,[(0,458.52-G,inf,.43,.58,.84)],
@@ -122,7 +132,7 @@ add("gor",3.5,[(0,458.52-G,inf,.43,.58,.84)],
 VO+= [("armine",324.38,327.92,t+G)]
 _at=[(0,324.38-G,2.26,.55,.45,.9),(2.26,324.38+2.26-G,inf,.62,.5,.98)]
 add("armine",4.0,_at,
- [("E",0,1.15,("armine",234.5,.62,.45,.9)),("F",1.15,2.28,("armine",234.9,.6,.5,1.0)),("B",2.28,4.0,None)],
+ [("E",0,1.15,("armine",234.5,.62,.45,.9)),("F",1.15,2.28,("armine",234.9,.6,.5,1.0)),("E",2.28,4.0,("armine",142.6,.45,.5,1.0))],
  [(.35,1.15,["Այս բոլոր կանայք,"]),(1.15,2.28,["որ ես քանդակում եմ,"]),(2.28,4.0,["դրանք շատ","իմ մասին են"])],None)
 VO+= [("maggie",66.76,69.72,t+G)]
 add("maggie",3.5,[(0,66.76-G,inf,.57,.46,.86)],
@@ -132,18 +142,18 @@ add("maggie",3.5,[(0,66.76-G,inf,.57,.46,.86)],
 fin=t; VO+= [("armine",397.5,399.5,t+.3)]
 SIX=dict(rubina=(217.9,.40,.36,.42),edgar=(555,.42,.42,.5),sona=(1957.6,.37,.40,.42),gor=(1399.5,.40,.45,.45),armine=(397.2,.63,.42,.42),maggie=(180.4,.68,.36,.45))
 h=16/6; LE=fin+2.6
+R(fin,LE,0,0,6,4,hx(A["armine"]["c"]),"L"); R(fin+.05,LE,0,4,6,12,GREY,"R")
+T(fin+.3,LE,70,345,"Ինչ ձեր մտքով",84,WH,"arm"); T(fin+.8,LE,70,440,"անցնում ա,",84,WH,"arm")
+T(fin+1.5,LE,70+int(fnt("arm",84).getlength("անցնում ա, ")),440,"արեք",84,WH,"arm")
 for i,k in enumerate(ORD):
-    y=i*h; C=hx(A[k]["c"]); s=fin+i*.05; left=i%2==0
-    R(s,LE,0,y,6,h,C,"L" if left else "R")
-    src,cx,cy,hf=SIX[k]; dur=2.6-i*.05
-    V(s+.08,LE,2.5 if left else 0,y,3.5,h,clip(k,src+i*.05+.08,dur,cx,cy,hf,630,320),s+.08,"R" if left else "L")
-    n1,n2=A[k]["n"]; x=36 if left else 666
-    if k!="armine":
-        T(s+.14,LE,x,int(y*Rw)+150,n1,fit(n1,370,cap=86),A[k]["ink"]); T(s+.14,LE,x,int(y*Rw)+215,n2,fit(n2,370,cap=64),A[k]["ink"])
-    else: 
-        for j,(o,l) in enumerate([(.3,"Ինչ ձեր"),(.62,"մտքով"),(.62,"անցնում ա,"),(1.5,"արեք")]): T(fin+o,LE,x,int(y*Rw)+84+j*72,l,fit(l,385,"arm",66),WH,"arm")
+    c,rw=i%2,i//2; C=hx(A[k]["c"]); s=fin+.08+i*.05; y=4+rw*2.15
+    R(s,LE,c*3,y,3,2.15,C,"L" if c==0 else "R")
+    src,cx,cy,hf=SIX[k]; dur=LE-s
+    V(s+.06,LE,c*3,y,3,1.6,clip(k,src+i*.05+.08,dur,cx,cy,hf,540,192),s+.06,"R" if c==0 else "L")
+    nm=" ".join(A[k]["n"]); T(s+.12,LE,70 if c==0 else 562,int(y*Rw)+242,nm,fit(nm,375,cap=44),A[k]["ink"])
+    R(s+.1,LE,i,10.45+[0,1,.5,1.5,.25,1][i],1,5.6,C,"D")
 # ---- bars
-BAR=[(0,5.4,1.9),(2.1,5.4,1.7),(4.0,5.4,2.0),(.5,8.2,1.4),(2.1,8.2,2.0),(4.3,8.2,1.7)]
+BAR=[(0,4.1,1.9),(2.1,4.1,1.6),(3.9,4.1,2.1),(.5,6.7,1.3),(2.0,6.7,1.8),(4.0,6.7,2.0)]
 END=LE+2.4
 def bars(t0,t1,seq):
     R(t0,t1,0,0,6,16,GREY,"0")
@@ -156,23 +166,23 @@ def rend_bars(d,im,t,seq,t0):
         x,y,w=BAR[i]; C=hx(A[k]["c"]); X,Y,WW,HH=x*U,y*Rw,w*U,2*Rw
         if seq=="open":
             # steps: hold cover, shuffle sideways on the beat, then rubina's bar opens the film
-            sh=[0,.5,-.35,.4,-.4,.3][i]*U
+            sh=[0,.4,-.2,.3,-.3,-.05][i]*U
             off=sh*(ease((t-.25)/.2)-ease((t-.75)/.2)); X+=off
             hh=ease((t-.75-i*.02)/.24)-ease((t-1.2)/.2); Y-=hh*(60 if i<3 else -60)*1.0; HH+=hh*60
         else:
             q=t-t0; bx=(0,i*h*Rw,W,h*Rw); p=ease((q-.05-i*.03)/.42)
-            tgt=(U*(.0)+i*U,14.6*Rw if 0 else 1500,U,150)
+            tgt=(U*(.0)+i*U,14.6*Rw if 0 else 1330,U,H-1330)
             X,Y,WW,HH=[bx[j]+(tgt[j]-bx[j])*p for j in range(4)]
         d.rectangle([round(X),round(Y),round(X+WW)-1,round(Y+HH)-1],fill=C)
         if seq=="open":
             n=A[k]["n"][0] if k!="rubina" else "Rubina"
-            d.text((round(X)+4+(20 if x==0 else 0),round(Y)-22 if i<3 else round(Y+HH)+22),n,font=fnt("inter",64),fill=BLK,anchor="ls" if i<3 else "lt")
+            d.text((round(X)+4+(70 if x==0 else 0),round(Y)-22 if i<3 else round(Y+HH)+22),n,font=fnt("inter",64),fill=BLK,anchor="ls" if i<3 else "lt")
     if seq=="close":
         q=t-t0
         p=ease((q-.4)/.3)
         if q>.4:
-            L=LOGO; m=L.crop((0,0,L.width,int(L.height*p) or 1)); im.paste(BLK,( (W-L.width)//2,560),m)
-        if q>.7: d.text((W//2,1290),"YouTube  @MeetArte",font=fnt("inter",62),fill=BLK,anchor="mm")
+            L=LOGO; m=L.crop((0,0,L.width,int(L.height*p) or 1)); im.paste(BLK,( (W-L.width)//2,400),m)
+        if q>.7: d.text((W//2,1160),"YouTube  @MeetArte",font=fnt("inter",62),fill=BLK,anchor="mm")
 def loadlogo():
     p=f"{S}/src/logo.png"
     if not os.path.exists(p): subprocess.run(["ffmpeg","-v","error","-ss","26","-i",f"{S}/src/sona.mp4","-frames:v","1","-y",p])
@@ -199,7 +209,10 @@ def draw(t):
             if p>=.995 or an=="0": d.text((x,y),s,font=f,fill=c,anchor=anc)
             else:
                 hh=int(size*1.35); m=Image.new("L",(W-x,hh),0); ImageDraw.Draw(m).text((0,size+int((1-p)*hh)),s,font=f,fill=255,anchor=anc); im.paste(c,(x,y-size),m)
+    if SAFE:
+        d=ImageDraw.Draw(im,"RGBA"); [d.rectangle(b,fill=(255,0,0,70)) for b in((0,0,W,269),(0,1250,W,H),(0,270,64,1249),(945,270,W,1249))]
     return im
+SAFE="SAFE" in os.environ
 if MODE=="extract":
     from concurrent.futures import ThreadPoolExecutor as P
     list(P(4).map(extract,CL)); print(len(CL),"clips",END)
