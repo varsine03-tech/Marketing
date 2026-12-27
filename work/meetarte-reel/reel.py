@@ -108,10 +108,12 @@ def seg(T0,k,D,talk,phases,subs,br):
             for j,l in enumerate(lines): T(T0+p,e,70,y+j*84,l,fit(l,870,"arm",80),c,"arm","up" if p==s0 else "0",.12)
 G=.35
 PH=["A"]
+STARTS=[]
 FY=dict(rubina=.31,edgar=.40,sona=.47,gor=.43,armine=.47,maggie=.27)
-t=1.5
+t=4.4
+HITS=[]
 def add(k,D,*x):
-    global t; seg(t,k,D,*x); t+=D
+    global t; seg(t,k,D,*x); HITS.extend(round(t+q[1],3) for q in x[1]); STARTS.append((t,k)); t+=D
 inf=99
 VO+= [("rubina",213.54,216.74,t+G)]
 add("rubina",4.0,[(0,213.54-G,inf,.40,.42,.80)],
@@ -158,7 +160,33 @@ END=LE+2.4
 def bars(t0,t1,seq):
     R(t0,t1,0,0,6,16,GREY,"0")
     IT.append(("BARS",t0,t1,None,seq,"0",0))
-bars(0,1.8,"open"); IT.insert(0,IT.pop()); IT.insert(0,IT.pop())
+
+# spin: every hit of the sound brings a new picture, the mark stays still in the centre
+ST=dict(
+ rubina=[(29.8,.5,.36,.7),(99.6,.62,.36,.62),(84.2,.62,.45,.7),(122,.42,.4,.8),(51.5,.5,.42,.8)],
+ edgar=[(2119.6,.55,.4,.7),(555,.42,.42,.8),(2060,.37,.45,.9),(2126,.5,.35,.6),(910,.4,.5,.8)],
+ sona=[(107,.40,.5,.9),(64.4,.745,.32,.22),(1957.6,.37,.45,.8),(967.5,.855,.18,.36),(1183,.4,.5,.9)],
+ gor=[(1399.5,.42,.5,.9),(397.4,.55,.5,.95),(224.6,.55,.5,1.0),(847,.4,.5,1.0),(709,.42,.5,.8)],
+ armine=[(234.9,.62,.5,1.0),(142.6,.55,.55,.9),(326.6,.62,.5,1.0),(429,.42,.5,.9),(262.5,.5,.5,.9)],
+ maggie=[(141,.5,.5,1.0),(180.4,.7,.42,.8),(191,.5,.5,.9),(72,.5,.5,1.0),(47,.62,.4,.7)])
+def flip(s,e,k,j,mark=None):
+    src,cx,cy,hf=ST[k][j%5]; C=hx(A[k]["c"]); v=(j*2+ORD.index(k))%4
+    if mark is not None and s<2.1: v=3   # fast part: calm ground, only the picture changes
+    R(s,e,0,0,6,16,C if v!=3 else GREY,"0")
+    b=[(0,1.75,6,6.5),(1,2.25,5,6),(0,1.25,5,7),(.5,2.25,5,6)][v]
+    V(s,e,*b,clip(k,src,.1,cx,cy,hf,int(b[2]*U),int(b[3]*Rw)),s,"0")
+    if v==1: R(s,e,0,2.25,1,3,GREY,"0")
+    if v==2: R(s,e,5,1.25,1,3,BLK,"0")
+    if mark is not None: IT.append(("MARK",s,e,None,BLK if v==3 else A[k]["ink"],"0",0))
+SPIN=[.0667,.2,.3333,.4667,.6,.7,.8,.9333,1.0667,1.1667,1.2333,1.3333,1.4333,1.5333,1.6333,1.7333,1.8333,1.9333,2.0333,2.1667,2.2667,2.3667,2.4667,2.5667,2.6667,2.7667,2.9,3.0333,3.2,3.3333,3.5333,3.7,3.9,4.1333,4.4]
+bars(0,.07,"open")
+for i,(a_,b_) in enumerate(zip(SPIN,SPIN[1:])): flip(a_,b_+(0 if i<len(SPIN)-2 else .3),ORD[i%6],i//6+i%6,i)
+_n=len(IT); _head=None
+IT[:]=sorted(IT,key=lambda i:0 if i[1]<4.39 else 1)
+for T_,k in STARTS[1:]:
+    q=[T_-.40,T_-.29,T_-.16,T_+.02]
+    for j in range(3): flip(q[j],q[j+1],k,j+1); HITS.append(round(q[j],3))
+
 bars(LE-.02,END,"close")
 if MODE=="info": print(t,LE,END); sys.exit()
 def rend_bars(d,im,t,seq,t0):
@@ -189,11 +217,16 @@ def loadlogo():
     g=Image.open(p).convert("L"); a=np.array(g); ys,xs=np.where(a>120); g=g.crop((xs.min()-2,ys.min()-2,xs.max()+3,ys.max()+3))
     k=560/g.width; g=g.resize((560,round(g.height*k)),Image.LANCZOS)
     return g.point(lambda v:int(min(max((v-95)*4,0),255)))
+def mark(L):
+    a=np.array(L); rows=np.where(a.max(1)>60)[0]; gap=np.where(np.diff(rows)>4)[0]; m=L.crop((0,0,L.width,int(rows[gap[0]])+3 if len(gap) else L.height))
+    m=m.crop(m.getbbox()); return m.resize((190,round(190*m.height/m.width)),Image.LANCZOS)
 def draw(t):
     im=Image.new("RGB",(W,H),GREY); d=ImageDraw.Draw(im)
     for it in IT:
         k,t0,t1,box=it[:4]
         if not(t0-1e-6<=t<t1-1e-6): continue
+        if k=="MARK":
+            im.paste(it[4],((W-MK.width)//2,1125-MK.height//2),MK); continue
         if k=="BARS": rend_bars(d,im,t,it[4],t0); continue
         p=1 if it[5]=="0" else ease((t-t0+1/F)/it[6])
         if k in"RV":
@@ -217,13 +250,13 @@ if MODE=="extract":
     from concurrent.futures import ThreadPoolExecutor as P
     list(P(4).map(extract,CL)); print(len(CL),"clips",END)
 elif MODE=="stills":
-    LOGO=loadlogo(); ts=[float(x) for x in sys.argv[4:]]
+    LOGO=loadlogo(); MK=mark(LOGO); ts=[float(x) for x in sys.argv[4:]]
     ims=[draw(x).resize((270,480),Image.LANCZOS) for x in ts]; n=8; r=-(-len(ims)//n)
     sh=Image.new("RGB",(n*276,r*486),(255,0,255)); [sh.paste(m,((i%n)*276,(i//n)*486)) for i,m in enumerate(ims)]; sh.save(sys.argv[3],quality=88)
 elif MODE=="part":
-    LOGO=loadlogo(); i,n=int(sys.argv[3]),int(sys.argv[4]); N=round(END*F); a,b=N*i//n,N*(i+1)//n
+    LOGO=loadlogo(); MK=mark(LOGO); i,n=int(sys.argv[3]),int(sys.argv[4]); N=round(END*F); a,b=N*i//n,N*(i+1)//n
     p=subprocess.Popen(["ffmpeg","-v","error","-f","rawvideo","-pix_fmt","rgb24","-s",f"{W}x{H}","-r",str(F),"-i","-","-c:v","libx264","-crf","16","-preset","veryfast","-threads","1","-pix_fmt","yuv420p","-y",f"{S}/out/p{i}.mp4"],stdin=subprocess.PIPE)
     for j in range(a,b): p.stdin.write(draw(j/F).tobytes())
     p.stdin.close(); p.wait()
 elif MODE=="vo":
-    import json; print(json.dumps(dict(vo=VO,end=END,t=t,LE=LE)))
+    import json; print(json.dumps(dict(vo=VO,end=END,t=t,LE=LE,hits=sorted(HITS))))
