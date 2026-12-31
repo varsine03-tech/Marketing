@@ -16,8 +16,6 @@ t=T(.5); kick=np.sin(2*np.pi*(46*t+70/28*(1-np.exp(-28*t))))*np.exp(-7*t)
 t=T(.09); tick=band(rng.standard_normal(len(t)),5000,11000)*np.exp(-60*t)
 t=T(.16); rim=band(rng.standard_normal(len(t)),700,2600)*np.exp(-45*t)
 
-def bell(m,d=2.6):
-    t=T(d); f=hz(m); return sum(a*np.sin(2*np.pi*f*h*t)*np.exp(-k*t) for h,a,k in((1,1,2.2),(2.01,.35,3.2),(2.76,.3,4.5),(5.4,.12,8)))*np.minimum(t*400,1)*np.minimum((d-t)*20,1)
 CH=[[48,55,60,64,67],[45,57,60,64,69],[41,53,60,65,69],[43,55,59,62,67]]; PA=[1,3,4,2,3,4,3,2]
 bar=4*B
 for b in range(int(END/bar)+1):
@@ -30,7 +28,6 @@ for b in range(int(END/bar)+1):
         put(wet,tt,pluck(c[PA[e]]+(12 if b>=6 and e%2 else 0)),.19 if e%2==0 else .12,(-.4,.4)[e%2])
         if b>=2 and e%2 and not q: put(dry,tt,tick,.03,.3)
     if b>=2 and not q: put(dry,t0,kick,.28); put(dry,t0+2*B,kick,.22)
-for k,(x,m) in enumerate(((3.45,72),(3.7,76),(4.0,79),(4.25,84),(4.5,88),(4.8,91),(22.75,84),(24.85,88),(28.5,91))): put(wet,x,bell(m),.13,(-.4,.4)[k%2])
 for m in(48,60,64,67,72,76): put(wet,28.5,pluck(m,2.9),.14)
 t=T(1.6); ir=rng.standard_normal((2,len(t)))*np.exp(-3.4*t); n=N+len(t); w=np.stack([np.fft.irfft(np.fft.rfft(wet[c],n)*np.fft.rfft(ir[c],n),n)[:N] for c in(0,1)]); w*=.34*np.sqrt((wet**2).mean())/np.sqrt((w**2).mean())
 
