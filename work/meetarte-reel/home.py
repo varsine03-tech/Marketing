@@ -32,36 +32,42 @@ def F(n,s,w=600):
 def lg(w):
     g=Image.open(f"{S}/src/logo.png").convert("L"); a=np.array(g); ys,xs=np.where(a>120); g=g.crop((xs.min()-2,ys.min()-2,xs.max()+3,ys.max()+3))
     return g.resize((w,round(g.height*w/g.width)),Image.LANCZOS).point(lambda v:int(min(max((v-95)*4,0),255)))
+# stones, their shares, joint, trim, trim shade, trim shadow, ink
+PAL=os.environ.get("PAL","pome")
+ST,PR,JO,L,D,SD,INK={
+ "tuff":([(222,142,112),(236,172,128),(205,118,104),(240,196,158),(190,112,118)],[.36,.24,.17,.15,.08],(170,104,88),(250,228,204),(168,82,78),(146,80,72),WINE),
+ "pome":([(142,38,52),(156,48,56),(126,32,50),(172,66,62)],[.42,.28,.2,.1],(104,24,40),(244,196,140),(98,22,40),(88,18,34),CREAM),
+ "blue":([(134,170,182),(150,184,190),(118,154,172),(176,200,196)],[.4,.28,.2,.12],(98,134,152),(250,232,208),(196,104,82),(84,116,134),WINE)}[PAL]
 # ---- the wall
 def arch(d,x,y,w,h,r,fill): d.rounded_rectangle((x,y,x+w,y+h),r,fill=fill,corners=(True,True,False,False))
 def wall():
-    p=f"{S}/hm/wall.png"
+    p=f"{S}/hm/wall_{PAL}.png"
     if os.path.exists(p): return Image.open(p)
     w,h=X1-X0,Y1-Y0; g=np.random.default_rng(5); im=Image.new("RGB",(w,h)); d=ImageDraw.Draw(im); y=0; r=0
     while y<h:
         x=-int(g.integers(0,200)); hh=115
         while x<w:
-            bw=int(g.integers(190,330)); c=TUFF*(1+g.normal(0,.030))+np.array([g.normal(0,3),0,g.normal(0,3)]); c=tuple(int(v) for v in np.clip(c,0,255))
-            d.rectangle((x,y,x+bw,y+hh),fill=c); d.line((x,y,x,y+hh),fill=(178,121,97),width=3); x+=bw
-        d.line((0,y,w,y),fill=(178,121,97),width=3); y+=hh
+            bw=int(g.integers(190,330)); c=np.array(ST[int(g.choice(len(ST),p=PR))],float)*(1+g.normal(0,.030))+np.array([g.normal(0,3),0,g.normal(0,3)]); c=tuple(int(v) for v in np.clip(c,0,255))
+            d.rectangle((x,y,x+bw,y+hh),fill=c); d.line((x,y,x,y+hh),fill=JO,width=3); x+=bw
+        d.line((0,y,w,y),fill=JO,width=3); y+=hh
     n=g.normal(0,1,(h//2,w//2)); n=np.asarray(Image.fromarray((n*30+128).clip(0,255).astype(np.uint8)).resize((w,h),Image.BICUBIC)).astype(np.float32)-128
     im=Image.fromarray((np.asarray(im)+n[...,None]*.16).clip(0,255).astype(np.uint8)); d=ImageDraw.Draw(im)
-    D=(186,122,97); L=(231,183,157)
+    
     for yy in(PY,2*PY):                 # string course between floors
         y=yy-Y0-WH//2-165
-        d.rectangle((0,y,w,y+26),fill=L); d.rectangle((0,y+26,w,y+34),fill=(160,102,80))
-    d.rectangle((0,0,w,70),fill=L); d.rectangle((0,70,w,84),fill=(150,95,75))
+        d.rectangle((0,y,w,y+26),fill=(178,66,68) if PAL=="pome" else L); d.rectangle((0,y+26,w,y+34),fill=SD)
+    d.rectangle((0,0,w,70),fill=L); d.rectangle((0,70,w,84),fill=SD)
     for x in range(20,w,90): d.rectangle((x,84,x+44,118),fill=D)
     for c in(-1,0,1):
         for r in(0,1,2):
             x,y=c*PX-X0-WW//2,r*PY-Y0-WH//2
-            arch(d,x-64,y-64,WW+128,WH+64,364,(160,102,80)); arch(d,x-60,y-60,WW+120,WH+60,360,L); arch(d,x-26,y-26,WW+52,WH+26,326,D)
+            arch(d,x-64,y-64,WW+128,WH+64,364,SD); arch(d,x-60,y-60,WW+120,WH+60,360,L); arch(d,x-26,y-26,WW+52,WH+26,326,D)
             for k in range(1,12):          # voussoirs
-                a=np.pi*k/12; cx,cy=x+300,y+300; d.line((cx+np.cos(a)*326,cy-np.sin(a)*326,cx+np.cos(a)*360,cy-np.sin(a)*360),fill=(178,121,97),width=4)
-            d.rectangle((x-90,y+WH,x+WW+90,y+WH+44),fill=L); d.rectangle((x-90,y+WH+44,x+WW+90,y+WH+54),fill=(160,102,80))
+                a=np.pi*k/12; cx,cy=x+300,y+300; d.line((cx+np.cos(a)*326,cy-np.sin(a)*326,cx+np.cos(a)*360,cy-np.sin(a)*360),fill=JO,width=4)
+            d.rectangle((x-90,y+WH,x+WW+90,y+WH+44),fill=L); d.rectangle((x-90,y+WH+44,x+WW+90,y+WH+54),fill=SD)
             pts=[(x-94,y+WH+4)]+[(x-94+i*(WW+188)/24,y+WH-14-12*np.sin(i*1.1)**2-(10 if 0<i<24 else 0)) for i in range(25)]+[(x+WW+94,y+WH+4)]; d.polygon(pts,fill=(250,246,244))
     pts=[(0,10)]+[(i*w/60,-0+6*np.sin(i)) for i in range(61)]+[(w,10)]
-    m=lg(640); y=-1275-Y0; im.paste((238,198,174),((w-640)//2+4,y+5),m); im.paste(WINE,((w-640)//2,y),m)
+    m=lg(640); y=-1275-Y0; im.paste(L,((w-640)//2+4,y+5),m); im.paste(INK,((w-640)//2,y),m)
     im.save(p); return im
 # ---- windows: (col,row):(clip, time it lights up)
 # window -> lights up at, [(until, clip, clip time zero)]
@@ -138,15 +144,15 @@ def text(im,t):
     if 3.5<t<6.7:             # plaque behind text on the wall
         plaque(im,t,3.55,6.12,300,545)
     line(im,t,3.7,6.35,B,398,"We are building a home",Lf(68),WINE); line(im,t,4.2,6.35,B,490,"for Armenian art.",Lf(68),WINE)
-    line(im,t,7.1,8.1,W//2,1220,"It's called MeetArte.",Lf(76),WINE)
-    for a,b,s in((8.8,10.0,"Here, artists"),(9.9,11.4,"find work,"),(11.3,13.15,"and create")): line(im,t,a,b,B,360 if a!=9.9 else 410,s,Lf(84),WINE)
-    line(im,t,9.0,10.0,B,452,"meet art lovers,",Lf(84),WINE); line(im,t,11.6,13.15,B,452,"together.",Lf(84),WINE)
+    line(im,t,7.1,8.1,W//2,1220,"It's called MeetArte.",Lf(76),INK)
+    for a,b,s in((8.8,10.0,"Here, artists"),(9.9,11.4,"find work,"),(11.3,13.15,"and create")): line(im,t,a,b,B,360 if a!=9.9 else 410,s,Lf(84),INK)
+    line(im,t,9.0,10.0,B,452,"meet art lovers,",Lf(84),INK); line(im,t,11.6,13.15,B,452,"together.",Lf(84),INK)
     pill(im,t,9.1,11.3,B,1218,"Almost 500 profiles")
-    line(im,t,13.75,17.0,B,360,"We also film the people",Lf(63),WINE); line(im,t,14.3,17.0,B,446,"who shape art in Armenia.",Lf(63),WINE)
+    line(im,t,13.75,17.0,B,360,"We also film the people",Lf(63),INK); line(im,t,14.3,17.0,B,446,"who shape art in Armenia.",Lf(63),INK)
     for a,b,n in((13.9,14.95,"Rubina Kafieva"),(15.25,16.15,"Sona Parsamyan"),(16.45,17.15,"Gor Yengoyan")): pill(im,t,a,b,B,1218,n)
-    line(im,t,17.85,21.5,B,344,"“All these women I sculpt",Lf(60),WINE); line(im,t,20.0,21.5,B,416,"are very much about me.”",Lf(60),WINE); pill(im,t,18.0,20.1,B,1218,"Armine Avetisyan")
-    line(im,t,22.0,24.15,B,360,"Your gift helps us",Lf(80),WINE); line(im,t,22.6,24.15,B,450,"film new episodes",Lf(80),WINE)
-    line(im,t,24.4,26.1,B,360,"and improve",Lf(80),WINE); line(im,t,24.6,26.1,B,450,"the app.",Lf(80),WINE)
+    line(im,t,17.85,21.5,B,344,"“All these women I sculpt",Lf(60),INK); line(im,t,20.0,21.5,B,416,"are very much about me.”",Lf(60),INK); pill(im,t,18.0,20.1,B,1218,"Armine Avetisyan")
+    line(im,t,22.0,24.15,B,360,"Your gift helps us",Lf(80),INK); line(im,t,22.6,24.15,B,450,"film new episodes",Lf(80),INK)
+    line(im,t,24.4,26.1,B,360,"and improve",Lf(80),INK); line(im,t,24.6,26.1,B,450,"the app.",Lf(80),INK)
     line(im,t,27.1,END+1,B,366,"Even a small gift",Lf(88),CREAM); line(im,t,27.35,END+1,B,468,"matters.",Lf(88),CREAM)
     if t>28.5:
         o=out((t-28.5)/.45); f=I(46,750); s="Donate on reArmenia"; d=ImageDraw.Draw(im); w=d.textlength(s,font=f)+100; h=104*o
