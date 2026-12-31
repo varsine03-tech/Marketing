@@ -34,6 +34,6 @@ t=T(1.6); ir=rng.standard_normal((2,len(t)))*np.exp(-3.4*t); n=N+len(t); w=np.st
 y=np.tanh((dry+wet+w)*1.1); y*=.5/np.abs(y).max(); fd=np.ones(N); fd[-int(1.2*SR):]=np.linspace(1,0,int(1.2*SR)); y*=fd
 r=subprocess.run(["ffmpeg","-v","error","-ss","324.33","-t","3.68","-i",S+"/src/armine.wav","-af","highpass=f=90,afade=t=in:d=0.08,afade=t=out:st=3.5:d=0.18,loudnorm=I=-15:TP=-2","-ac","1","-ar",str(SR),"-f","f32le","-"],capture_output=True,check=True).stdout
 v=np.frombuffer(r,np.float32); i=int((VT-.05)*SR); g=np.ones(N); t=np.arange(N)/SR; g-=.72*np.clip(np.minimum((t-VT+.5)/.45,(VT+4.1-t)/.6),0,1)
-for nm,vo in(("mix",1),("voiceover_bed",1)):
-    o_=y*(g if nm=="mix" else g*.45); o_=o_.copy(); o_[:,i:i+len(v)]+=v[:N-i]*.95; o_=np.clip(o_,-.97,.97)
+for nm,vo in(("mix",1),("voiceover_bed",1),("voice_only",0)):
+    o_=y*(g if nm=="mix" else g*.45); o_=o_*vo; o_[:,i:i+len(v)]+=v[:N-i]*.95; o_=np.clip(o_,-.97,.97)
     o=wave.open(f"{S}/hm/{nm}.wav","w"); o.setnchannels(2); o.setsampwidth(2); o.setframerate(SR); o.writeframes((o_.T*32767).astype(np.int16).tobytes()); o.close()
