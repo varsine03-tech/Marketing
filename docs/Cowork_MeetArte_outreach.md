@@ -23,12 +23,17 @@ Do not add other numbers, partners, awards or promises.
 - No payments, no new accounts, no documents uploaded without Varsine's clear yes.
 
 ## Part 1. Grants (do this first)
-Open the official pages and write down for each: is it open now, next deadline, who can apply, how much money, what documents are needed, link.
-1. Gulbenkian Foundation, Armenian Communities, Project Grants: https://gulbenkian.pt/armenian-communities/grants-and-scholarships/project-grants/
-2. H. Hovnanian Family Foundation, Armenia grants: https://hovnanianfoundation.org/en/armenia-grants (other sites say companies cannot apply, only non-profits with 3 years of work; check this)
-3. Find 5 more real programmes for art, culture, media or creative start-ups in Armenia.
+MeetArte is registered as an **LLC (ՍՊԸ)** in Armenia. Many culture grants accept only non-profits, so check this first for every programme.
 
-Ask Varsine what legal form MeetArte has (company, NGO, not registered). Mark each programme: **fits / does not fit / not clear**. Show her the best two.
+Open the official pages and write down for each: can an LLC apply, is it open now, next deadline, how much money, what documents are needed, link.
+1. Gulbenkian Foundation, Armenian Communities, Project Grants: https://gulbenkian.pt/armenian-communities/grants-and-scholarships/project-grants/ . It says individuals and organisations can apply. Read the document "Requirements, Criteria and Conditions" and find whether an LLC can apply. If not, can Varsine apply as an individual? If the page does not say, prepare a short email with this question for Varsine to send.
+2. Katapult creative accelerator (EU and AGBU). Is there a new call, and can an LLC apply? Start from https://eu4armenia.eu
+3. Creative Europe, Enterprise Incubator Foundation and Impact Hub Yerevan: any open call for a small creative or tech company in Armenia?
+4. Find 3 more real programmes that accept companies.
+
+Do not spend time on the H. Hovnanian Family Foundation: its listing says LLCs cannot apply.
+
+Mark each programme: **fits / does not fit / not clear**. Show Varsine the best two. Never write that MeetArte is a non-profit or a charity.
 
 ## Part 2. A list of 30 people and organizations
 Make a Google Sheet "MeetArte · Աջակիցներ" with these columns:
